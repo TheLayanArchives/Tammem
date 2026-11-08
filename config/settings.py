@@ -48,6 +48,7 @@ MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
+    'core.middleware.PrivateDocumentUploadLimitMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
@@ -118,6 +119,21 @@ TIME_ZONE = 'UTC'
 # In-app compliance reminder schedule, in days before an event's due date.
 COMPLIANCE_REMINDER_LEAD_DAYS = [30, 14, 7]
 
+# Deterministic Next Best Action urgency windows. These affect ranking only;
+# they do not create compliance deadlines or legal obligations.
+NEXT_BEST_ACTION_COMPLIANCE_HIGH_DAYS = 7
+NEXT_BEST_ACTION_COMPLIANCE_MEDIUM_DAYS = 30
+NEXT_BEST_ACTION_REGULATORY_REVIEW_DAYS = 30
+
+# Canonical answer values that mean the respondent does not know the answer.
+MISSING_INFO_UNKNOWN_ANSWER_MARKERS = (
+    "UNKNOWN",
+    "NOT_SURE",
+    "UNSURE",
+    "DONT_KNOW",
+    "I_DONT_KNOW",
+)
+
 USE_I18N = True
 
 USE_TZ = True
@@ -127,6 +143,10 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
+
+# Uploaded business documents are stored outside public static/media serving.
+PRIVATE_DOCUMENT_ROOT = BASE_DIR / "private_documents"
+PRIVATE_DOCUMENT_MAX_SIZE = 10 * 1024 * 1024
 
 
 # Development email backend: print messages in the terminal, do not send them.

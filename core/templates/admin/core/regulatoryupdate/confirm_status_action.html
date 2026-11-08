@@ -1,0 +1,17 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block content %}
+  <p>Enter the reason to {{ status_action }} the selected regulatory updates.</p>
+  <form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="{{ action_name }}">
+    <input type="hidden" name="apply" value="1">
+    {% for object_id in selected_ids %}
+      <input type="hidden" name="_selected_action" value="{{ object_id }}">
+    {% endfor %}
+    <label for="reason">Reason</label>
+    <textarea id="reason" name="reason" required rows="4" cols="80"></textarea>
+    <button type="submit" class="default">Confirm</button>
+  </form>
+{% endblock %}

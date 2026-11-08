@@ -13,6 +13,10 @@ from core.models import (
 from core.Services.compliance_service import (
     sync_license_renewal_event,
 )
+from core.Services.business_timeline import (
+    record_business_timeline_event,
+    timeline_timestamp_key,
+)
 
 
 _UNSET = object()
@@ -158,6 +162,19 @@ def create_license_record(
     )
     record.full_clean()
     record.save()
+    record_business_timeline_event(
+        business_id=business.pk,
+        business=business,
+        event_type="LICENSE_ADDED",
+        source_type="LICENSE_RECORD",
+        source_identifier=str(record.pk),
+        actor=actor,
+        origin="USER_ACTION",
+        occurred_at=record.created_at,
+        metadata={"verification_status": record.verification_status},
+        destination={"type": "LICENSES", "license_record_id": record.pk},
+        using=record._state.db or "default",
+    )
     sync_license_renewal_event(record)
     return record
 
@@ -257,6 +274,13 @@ def update_license_record(
     """Update an owned record without allowing ownership or verification changes."""
 
     record = _owned_license_record(actor, license_record_id)
+    original = {
+        "license_type": record.license_type,
+        "issuing_authority": record.issuing_authority,
+        "identifier": record.identifier,
+        "issue_date": record.issue_date,
+        "expiry_date": record.expiry_date,
+    }
 
     if license_type is not _UNSET:
         record.license_type = license_type.strip()
@@ -277,7 +301,29 @@ def update_license_record(
     if expiry_date is not _UNSET:
         _validate_expiry_tracking(service, record.expiry_date)
 
+    changed_fields = sorted(
+        field for field, previous_value in original.items()
+        if getattr(record, field) != previous_value
+    )
     record.full_clean()
     record.save()
+    if changed_fields:
+        record_business_timeline_event(
+            business_id=record.business_id,
+            business=record.business,
+            event_type="LICENSE_UPDATED",
+            source_type="LICENSE_RECORD",
+            source_identifier=str(record.pk),
+            actor=actor,
+            origin="USER_ACTION",
+            occurred_at=record.updated_at,
+            metadata={
+                "verification_status": record.verification_status,
+                "changed_fields": changed_fields,
+            },
+            destination={"type": "LICENSES", "license_record_id": record.pk},
+            event_sequence=timeline_timestamp_key(record.updated_at),
+            using=record._state.db or "default",
+        )
     sync_license_renewal_event(record)
     return record

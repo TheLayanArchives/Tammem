@@ -1,5 +1,9 @@
+import uuid
+
 from django.conf import settings
-from django.db import models
+from django.db import models, router, transaction
+
+from core.storage import private_document_storage
 
 
 class Business(models.Model):
@@ -37,6 +41,28 @@ class Business(models.Model):
 
     def __str__(self):
         return self.business_name or f"Business {self.pk}"
+
+    def save(self, *args, **kwargs):
+        if not self._state.adding:
+            return super().save(*args, **kwargs)
+        using = kwargs.get("using") or router.db_for_write(type(self), instance=self)
+        kwargs["using"] = using
+        with transaction.atomic(using=using):
+            result = super().save(*args, **kwargs)
+            from core.Services.business_timeline import record_business_timeline_event
+
+            record_business_timeline_event(
+                business_id=self.pk,
+                business=self,
+                event_type="BUSINESS_CREATED",
+                source_type="BUSINESS",
+                source_identifier=str(self.pk),
+                origin="SYSTEM",
+                occurred_at=self.created_at,
+                destination={"type": "BUSINESS", "business_id": self.pk},
+                using=using,
+            )
+        return result
 
 class BusinessProfile(models.Model):
     business = models.OneToOneField(
@@ -1260,3 +1286,674 @@ class UserEmailVerification(models.Model):
 
     def __str__(self):
         return f"Email verification for user {self.user_id}"
+
+
+def document_upload_path(instance, filename):
+    """Store uploads under an opaque name that can be cleaned up by UUID."""
+    return f"documents/{instance.pk.hex}"
+
+
+class BusinessDocument(models.Model):
+    class Category(models.TextChoices):
+        LICENSE = "LICENSE", "License"
+        PERMIT = "PERMIT", "Permit"
+        CERTIFICATE = "CERTIFICATE", "Certificate"
+        CONTRACT = "CONTRACT", "Contract"
+        TAX_DOCUMENT = "TAX_DOCUMENT", "Tax document"
+        OTHER = "OTHER", "Other"
+
+    class VerificationStatus(models.TextChoices):
+        USER_PROVIDED_UNVERIFIED = (
+            "USER_PROVIDED_UNVERIFIED",
+            "User-provided / unverified",
+        )
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    business = models.ForeignKey(
+        Business,
+        on_delete=models.CASCADE,
+        related_name="documents",
+    )
+    license_record = models.ForeignKey(
+        LicenseRecord,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="documents",
+    )
+    category = models.CharField(max_length=20, choices=Category.choices)
+    title = models.CharField(max_length=200)
+    file = models.FileField(
+        storage=private_document_storage,
+        upload_to=document_upload_path,
+        max_length=500,
+    )
+    original_filename = models.CharField(max_length=255)
+    content_type = models.CharField(max_length=100)
+    size_bytes = models.PositiveBigIntegerField()
+    issue_date = models.DateField(null=True, blank=True)
+    expiry_date = models.DateField(null=True, blank=True)
+    verification_status = models.CharField(
+        max_length=30,
+        choices=VerificationStatus.choices,
+        default=VerificationStatus.USER_PROVIDED_UNVERIFIED,
+    )
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="uploaded_business_documents",
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-created_at", "id"]
+        indexes = [
+            models.Index(
+                fields=["business", "category"],
+                name="doc_business_category_idx",
+            ),
+        ]
+        constraints = [
+            models.CheckConstraint(
+                condition=(
+                    models.Q(issue_date__isnull=True)
+                    | models.Q(expiry_date__isnull=True)
+                    | models.Q(expiry_date__gte=models.F("issue_date"))
+                ),
+                name="document_expiry_not_before_issue",
+            ),
+        ]
+
+    def clean(self):
+        from django.core.exceptions import ValidationError
+
+        super().clean()
+        if (
+            self.license_record_id
+            and self.business_id
+            and self.license_record.business_id != self.business_id
+        ):
+            raise ValidationError({
+                "license_record": "Select a license belonging to this business."
+            })
+        if (
+            self.issue_date is not None
+            and self.expiry_date is not None
+            and self.expiry_date < self.issue_date
+        ):
+            raise ValidationError({
+                "expiry_date": "Expiry date cannot be before the issue date."
+            })
+
+
+class BusinessDocumentDeletionAudit(models.Model):
+    """Minimal deletion audit; deliberately stores no filename or file path."""
+    document_id = models.UUIDField(unique=True)
+    deleted_at = models.DateTimeField(auto_now_add=True)
+    file_deleted = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ["-deleted_at"]
+
+
+class RegulatoryUpdate(models.Model):
+    class PublicationStatus(models.TextChoices):
+        DRAFT = "DRAFT", "Draft"
+        IN_REVIEW = "IN_REVIEW", "In review"
+        PUBLISHED = "PUBLISHED", "Published"
+        ARCHIVED = "ARCHIVED", "Archived"
+        WITHDRAWN = "WITHDRAWN", "Withdrawn"
+
+    class Scope(models.TextChoices):
+        ALL_BUSINESSES = "ALL_BUSINESSES", "All businesses"
+        TARGETED = "TARGETED", "Targeted businesses"
+
+    class Jurisdiction(models.TextChoices):
+        NATIONAL = "NATIONAL", "National"
+        REGIONAL = "REGIONAL", "Regional"
+        LOCAL = "LOCAL", "Local"
+
+    reference_code = models.CharField(max_length=100, unique=True)
+    publication_status = models.CharField(
+        max_length=20,
+        choices=PublicationStatus.choices,
+        default=PublicationStatus.DRAFT,
+    )
+    current_published_revision = models.ForeignKey(
+        "RegulatoryUpdateRevision",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="current_for_updates",
+    )
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="created_regulatory_updates",
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["reference_code"]
+        permissions = [
+            ("review_regulatoryupdate", "Can review regulatory updates"),
+            ("publish_regulatoryupdate", "Can publish regulatory updates"),
+            ("archive_regulatoryupdate", "Can archive regulatory updates"),
+            ("withdraw_regulatoryupdate", "Can withdraw regulatory updates"),
+        ]
+
+    def __str__(self):
+        return self.reference_code
+
+    def save(self, *args, **kwargs):
+        # Lifecycle state is changed only by regulatory_workflow services.
+        # Those services use queryset updates inside an atomic transaction.
+        if self.pk:
+            previous = type(self).objects.filter(pk=self.pk).values_list(
+                "publication_status", flat=True,
+            ).first()
+            if previous is not None and previous != self.publication_status:
+                from django.core.exceptions import ValidationError
+
+                raise ValidationError(
+                    "Regulatory publication status can only change through the workflow."
+                )
+        return super().save(*args, **kwargs)
+
+
+class RegulatoryUpdateRevision(models.Model):
+    class Status(models.TextChoices):
+        DRAFT = "DRAFT", "Draft"
+        IN_REVIEW = "IN_REVIEW", "In review"
+        PUBLISHED = "PUBLISHED", "Published"
+        SUPERSEDED = "SUPERSEDED", "Superseded"
+        ARCHIVED = "ARCHIVED", "Archived"
+        WITHDRAWN = "WITHDRAWN", "Withdrawn"
+
+    class UncertaintyLabel(models.TextChoices):
+        CONFIRMED = "CONFIRMED", "Reviewed official information"
+        UNCERTAIN = "UNCERTAIN", "Applicability uncertain"
+
+    update = models.ForeignKey(
+        RegulatoryUpdate,
+        on_delete=models.CASCADE,
+        related_name="revisions",
+    )
+    revision_number = models.PositiveIntegerField()
+    status = models.CharField(
+        max_length=20,
+        choices=Status.choices,
+        default=Status.DRAFT,
+    )
+    title_en = models.CharField(max_length=250)
+    title_ar = models.CharField(max_length=250)
+    summary_en = models.TextField()
+    summary_ar = models.TextField()
+    authority = models.ForeignKey(
+        "Authority",
+        on_delete=models.PROTECT,
+        related_name="regulatory_update_revisions",
+    )
+    source_url = models.URLField(max_length=1000)
+    source_reference = models.CharField(max_length=200, blank=True)
+    publication_date = models.DateField(null=True, blank=True)
+    effective_from = models.DateField()
+    effective_until = models.DateField(null=True, blank=True)
+    review_due_on = models.DateField(null=True, blank=True)
+    scope = models.CharField(max_length=20, choices=RegulatoryUpdate.Scope.choices)
+    jurisdiction = models.CharField(
+        max_length=20,
+        choices=RegulatoryUpdate.Jurisdiction.choices,
+    )
+    uncertainty_label = models.CharField(
+        max_length=20,
+        choices=UncertaintyLabel.choices,
+        default=UncertaintyLabel.CONFIRMED,
+    )
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="created_regulatory_update_revisions",
+    )
+    published_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="published_regulatory_update_revisions",
+    )
+    published_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["update_id", "revision_number"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["update", "revision_number"],
+                name="unique_regulatory_revision_number",
+            ),
+            models.CheckConstraint(
+                condition=(
+                    models.Q(effective_until__isnull=True)
+                    | models.Q(effective_until__gte=models.F("effective_from"))
+                ),
+                name="regulatory_effective_end_after_start",
+            ),
+        ]
+
+    IMMUTABLE_CONTENT_FIELDS = (
+        "update_id", "revision_number", "title_en", "title_ar", "summary_en",
+        "summary_ar", "authority_id", "source_url", "source_reference",
+        "publication_date", "effective_from", "effective_until", "review_due_on",
+        "scope", "jurisdiction", "uncertainty_label",
+    )
+
+    def save(self, *args, **kwargs):
+        if self.pk:
+            previous = type(self).objects.filter(pk=self.pk).first()
+            if previous and previous.status != self.status:
+                from django.core.exceptions import ValidationError
+
+                raise ValidationError(
+                    "Regulatory revision status can only change through the workflow."
+                )
+            if previous and previous.status != self.Status.DRAFT:
+                changed = [
+                    field for field in self.IMMUTABLE_CONTENT_FIELDS
+                    if getattr(previous, field) != getattr(self, field)
+                ]
+                if changed:
+                    from django.core.exceptions import ValidationError
+
+                    raise ValidationError(
+                        "Published regulatory revision content is immutable."
+                    )
+        return super().save(*args, **kwargs)
+
+    def __str__(self):
+        return f"{self.update.reference_code} r{self.revision_number}"
+
+
+class RegulatoryApplicabilityRule(models.Model):
+    class Logic(models.TextChoices):
+        ALL = "ALL", "All conditions"
+        ANY = "ANY", "Any condition"
+
+    revision = models.ForeignKey(
+        RegulatoryUpdateRevision,
+        on_delete=models.CASCADE,
+        related_name="applicability_rules",
+    )
+    name_en = models.CharField(max_length=200, blank=True)
+    name_ar = models.CharField(max_length=200, blank=True)
+    logic = models.CharField(max_length=3, choices=Logic.choices, default=Logic.ALL)
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ["order", "id"]
+
+    def save(self, *args, **kwargs):
+        from django.core.exceptions import ValidationError
+
+        if self.revision_id and self.revision.status != RegulatoryUpdateRevision.Status.DRAFT:
+            raise ValidationError("Applicability rules can only be changed in draft revisions.")
+        return super().save(*args, **kwargs)
+
+    def __str__(self):
+        return self.name_en or f"Rule {self.pk} for {self.revision}"
+
+
+class RegulatoryApplicabilityCondition(models.Model):
+    class Dimension(models.TextChoices):
+        INDUSTRY = "INDUSTRY", "Industry"
+        ACTIVITY = "ACTIVITY", "Activity"
+        BUSINESS_STRUCTURE = "BUSINESS_STRUCTURE", "Business structure"
+        COMPANY_FORM = "COMPANY_FORM", "Company form"
+        REGION = "REGION", "Region"
+        CITY = "CITY", "City"
+        MUNICIPALITY = "MUNICIPALITY", "Municipality"
+        QUESTION_ANSWER = "QUESTION_ANSWER", "Question answer"
+
+    class Operator(models.TextChoices):
+        EQUALS = "EQUALS", "Equals"
+        NOT_EQUALS = "NOT_EQUALS", "Does not equal"
+
+    rule = models.ForeignKey(
+        RegulatoryApplicabilityRule,
+        on_delete=models.CASCADE,
+        related_name="conditions",
+    )
+    dimension = models.CharField(max_length=24, choices=Dimension.choices)
+    operator = models.CharField(
+        max_length=12,
+        choices=Operator.choices,
+        default=Operator.EQUALS,
+    )
+    industry = models.ForeignKey(
+        Industry,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="regulatory_conditions",
+    )
+    activity = models.ForeignKey(
+        Activity,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="regulatory_conditions",
+    )
+    location = models.ForeignKey(
+        Location,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="regulatory_conditions",
+    )
+    question = models.ForeignKey(
+        Question,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="regulatory_conditions",
+    )
+    expected_value = models.CharField(
+        max_length=200,
+        blank=True,
+        help_text=(
+            "Use the stored canonical code for profile and questionnaire values. "
+            "Region values must match an existing Location record."
+        ),
+    )
+    unknown_values = models.JSONField(default=list, blank=True)
+    explanation_en = models.CharField(max_length=300, blank=True)
+    explanation_ar = models.CharField(max_length=300, blank=True)
+
+    class Meta:
+        ordering = ["id"]
+
+    def save(self, *args, **kwargs):
+        from django.core.exceptions import ValidationError
+
+        if (
+            self.rule_id
+            and self.rule.revision.status != RegulatoryUpdateRevision.Status.DRAFT
+        ):
+            raise ValidationError(
+                "Applicability conditions can only be changed in draft revisions."
+            )
+        return super().save(*args, **kwargs)
+
+    def clean(self):
+        from django.core.exceptions import ValidationError
+
+        super().clean()
+        required_fields = {
+            self.Dimension.INDUSTRY: ("industry",),
+            self.Dimension.ACTIVITY: ("activity",),
+            self.Dimension.CITY: ("location",),
+            self.Dimension.QUESTION_ANSWER: ("question", "expected_value"),
+        }
+        value_fields = {
+            self.Dimension.BUSINESS_STRUCTURE,
+            self.Dimension.COMPANY_FORM,
+            self.Dimension.REGION,
+            self.Dimension.MUNICIPALITY,
+        }
+        required = set(required_fields.get(self.dimension, ()))
+        if self.dimension in value_fields:
+            required.add("expected_value")
+        allowed = required | {"unknown_values", "explanation_en", "explanation_ar", "rule", "dimension", "operator", "id"}
+        errors = {}
+        for field in ("industry", "activity", "location", "question"):
+            if field in required and not getattr(self, f"{field}_id"):
+                errors[field] = "This field is required for the selected dimension."
+            elif field not in allowed and getattr(self, f"{field}_id"):
+                errors[field] = "This field is not used for the selected dimension."
+        if "expected_value" in required and not self.expected_value.strip():
+            errors["expected_value"] = "Provide the configured matching value."
+        if self.dimension == self.Dimension.QUESTION_ANSWER and self.question_id:
+            if not self.expected_value.strip():
+                errors["expected_value"] = "Provide the answer value to match."
+            elif self.question.question_type in {"SINGLE", "MULTIPLE"}:
+                from core.Services.regulatory_radar import normalize_value
+
+                option_values = QuestionOption.objects.filter(
+                    question_id=self.question_id,
+                ).values_list("code", "value")
+                accepted = {
+                    normalize_value(value)
+                    for pair in option_values
+                    for value in pair
+                }
+                if normalize_value(self.expected_value) not in accepted:
+                    errors["expected_value"] = (
+                        "Select a value configured for this question."
+                    )
+        if self.dimension == self.Dimension.REGION and self.expected_value.strip():
+            from core.Services.regulatory_radar import normalize_value
+
+            known_regions = Location.objects.values_list(
+                "region_name_en", "region_name_ar",
+            )
+            if not any(
+                normalize_value(self.expected_value) in {
+                    normalize_value(region_en), normalize_value(region_ar),
+                }
+                for region_en, region_ar in known_regions
+            ):
+                errors["expected_value"] = (
+                    "Select a region value used by an existing Location record."
+                )
+        if self.dimension == self.Dimension.MUNICIPALITY and self.expected_value.strip():
+            from core.Services.regulatory_radar import normalize_value
+
+            known_codes = Location.objects.values_list("municipality_code", flat=True)
+            if not any(
+                normalize_value(code) == normalize_value(self.expected_value)
+                for code in known_codes if code
+            ):
+                errors["expected_value"] = (
+                    "Select a municipality code used by an existing Location record."
+                )
+        if not isinstance(self.unknown_values, list):
+            errors["unknown_values"] = "Provide unknown markers as a list of values."
+        if errors:
+            raise ValidationError(errors)
+
+    def __str__(self):
+        value = self.expected_value or (self.pk if self.pk else "new")
+        return f"{self.dimension} {self.operator} {value}"
+
+
+class RegulatorySourceCheck(models.Model):
+    class Result(models.TextChoices):
+        VERIFIED = "VERIFIED", "Official source verified"
+        UNAVAILABLE = "UNAVAILABLE", "Source unavailable"
+        CHANGED = "CHANGED", "Source changed; review required"
+
+    revision = models.ForeignKey(
+        RegulatoryUpdateRevision,
+        on_delete=models.CASCADE,
+        related_name="source_checks",
+    )
+    checked_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="regulatory_source_checks",
+    )
+    checked_at = models.DateTimeField(auto_now_add=True)
+    result = models.CharField(max_length=20, choices=Result.choices)
+    revision_fingerprint = models.CharField(max_length=64)
+    note = models.TextField(blank=True)
+
+    class Meta:
+        ordering = ["-checked_at", "-id"]
+
+
+class RegulatoryAuditEvent(models.Model):
+    class Action(models.TextChoices):
+        CREATED = "CREATED", "Created"
+        REVISED = "REVISED", "Revision created"
+        UPDATED = "UPDATED", "Draft revision updated"
+        APPLICABILITY_CHANGED = "APPLICABILITY_CHANGED", "Applicability changed"
+        SOURCE_CHECKED = "SOURCE_CHECKED", "Source checked"
+        SUBMITTED_FOR_REVIEW = "SUBMITTED_FOR_REVIEW", "Submitted for review"
+        RETURNED_TO_DRAFT = "RETURNED_TO_DRAFT", "Returned to draft"
+        PUBLISHED = "PUBLISHED", "Published"
+        SUPERSEDED = "SUPERSEDED", "Superseded"
+        ARCHIVED = "ARCHIVED", "Archived"
+        WITHDRAWN = "WITHDRAWN", "Withdrawn"
+
+    update = models.ForeignKey(
+        RegulatoryUpdate,
+        on_delete=models.CASCADE,
+        related_name="audit_events",
+    )
+    revision = models.ForeignKey(
+        RegulatoryUpdateRevision,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="audit_events",
+    )
+    actor = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="regulatory_audit_events",
+    )
+    action = models.CharField(max_length=24, choices=Action.choices)
+    occurred_at = models.DateTimeField(auto_now_add=True)
+    details = models.JSONField(default=dict, blank=True)
+
+    class Meta:
+        ordering = ["-occurred_at", "-id"]
+
+
+class BusinessTimelineEventQuerySet(models.QuerySet):
+    def update(self, **kwargs):
+        from django.core.exceptions import ValidationError
+
+        # Django's deletion collector uses this exact operation for the
+        # actor's SET_NULL policy when a user account is removed.
+        if kwargs in ({"actor": None}, {"actor_id": None}):
+            return super().update(**kwargs)
+        raise ValidationError("Business timeline events are append-only.")
+
+    def delete(self):
+        from django.core.exceptions import ValidationError
+
+        raise ValidationError("Business timeline events cannot be deleted individually.")
+
+
+class BusinessTimelineEvent(models.Model):
+    """Append-only, business-scoped timeline projection records."""
+
+    class Category(models.TextChoices):
+        BUSINESS = "BUSINESS", "Business"
+        PATHWAY = "PATHWAY", "Pathway"
+        LICENSE = "LICENSE", "License"
+        DOCUMENT = "DOCUMENT", "Document"
+        COMPLIANCE = "COMPLIANCE", "Compliance"
+
+    class EventType(models.TextChoices):
+        BUSINESS_CREATED = "BUSINESS_CREATED", "Business created"
+        PATHWAY_GENERATED = "PATHWAY_GENERATED", "Pathway generated"
+        PATHWAY_UPDATED = "PATHWAY_UPDATED", "Pathway updated"
+        PATHWAY_STEP_COMPLETED = "PATHWAY_STEP_COMPLETED", "Pathway step completed"
+        PATHWAY_STEP_REOPENED = "PATHWAY_STEP_REOPENED", "Pathway step reopened"
+        LICENSE_ADDED = "LICENSE_ADDED", "License added"
+        LICENSE_UPDATED = "LICENSE_UPDATED", "License updated"
+        DOCUMENT_UPLOADED = "DOCUMENT_UPLOADED", "Document uploaded"
+        DOCUMENT_UPDATED = "DOCUMENT_UPDATED", "Document updated"
+        DOCUMENT_DELETED = "DOCUMENT_DELETED", "Document deleted"
+        COMPLIANCE_EVENT_CREATED = "COMPLIANCE_EVENT_CREATED", "Compliance event created"
+        COMPLIANCE_EVENT_RESOLVED = "COMPLIANCE_EVENT_RESOLVED", "Compliance event resolved"
+
+    class Origin(models.TextChoices):
+        USER_ACTION = "USER_ACTION", "User action"
+        SYSTEM = "SYSTEM", "System"
+        ADMIN_ACTION = "ADMIN_ACTION", "Administrator action"
+
+    class SourceType(models.TextChoices):
+        BUSINESS = "BUSINESS", "Business"
+        PATHWAY_CHANGE_LOG = "PATHWAY_CHANGE_LOG", "Pathway change log"
+        LICENSE_RECORD = "LICENSE_RECORD", "License record"
+        BUSINESS_DOCUMENT = "BUSINESS_DOCUMENT", "Business document"
+        COMPLIANCE_EVENT = "COMPLIANCE_EVENT", "Compliance event"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    business = models.ForeignKey(
+        Business,
+        on_delete=models.CASCADE,
+        related_name="timeline_events",
+    )
+    event_type = models.CharField(max_length=40, choices=EventType.choices)
+    category = models.CharField(max_length=20, choices=Category.choices)
+    occurred_at = models.DateTimeField()
+    actor = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="business_timeline_events",
+    )
+    origin = models.CharField(max_length=20, choices=Origin.choices)
+    is_historical = models.BooleanField(default=False)
+    source_type = models.CharField(max_length=30, choices=SourceType.choices)
+    source_identifier = models.CharField(max_length=100)
+    source_event_key = models.CharField(max_length=255)
+    title_en = models.CharField(max_length=250)
+    title_ar = models.CharField(max_length=250)
+    description_en = models.CharField(max_length=500)
+    description_ar = models.CharField(max_length=500)
+    metadata = models.JSONField(default=dict, blank=True)
+    destination = models.JSONField(default=dict, blank=True)
+
+    objects = BusinessTimelineEventQuerySet.as_manager()
+
+    class Meta:
+        ordering = ["-occurred_at", "-id"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["business", "source_event_key"],
+                name="unique_business_timeline_source_event",
+            ),
+        ]
+        indexes = [
+            models.Index(
+                fields=["business", "-occurred_at", "-id"],
+                name="timeline_business_time_idx",
+            ),
+            models.Index(
+                fields=["business", "category", "-occurred_at"],
+                name="timeline_business_category_idx",
+            ),
+        ]
+
+    def save(self, *args, **kwargs):
+        from django.core.exceptions import ValidationError
+
+        if not self._state.adding:
+            raise ValidationError("Business timeline events are append-only.")
+        return super().save(*args, **kwargs)
+
+    def delete(self, *args, **kwargs):
+        from django.core.exceptions import ValidationError
+
+        raise ValidationError("Business timeline events cannot be deleted individually.")
+
+    def __str__(self):
+        return f"{self.event_type} for business {self.business_id}"

@@ -17,6 +17,7 @@ from core.models import (
     PathwayChangeLog,
 )
 from core.Services.pathway import generate_business_pathway
+from core.Services.business_timeline import record_pathway_change
 
 
 def _fingerprint(generated):
@@ -46,10 +47,12 @@ def _log(
     service_code="",
     details=None,
     actor=None,
+    business_id=None,
+    business=None,
 ):
     """Save a pathway change event."""
 
-    return PathwayChangeLog.objects.create(
+    change_log = PathwayChangeLog.objects.create(
         pathway=pathway,
         version=version,
         action=action,
@@ -57,6 +60,14 @@ def _log(
         details=details or {},
         changed_by=actor,
     )
+    if business_id is None:
+        business_id = business.pk if business is not None else pathway.business_profile.business_id
+    record_pathway_change(
+        change_log,
+        business_id=business_id,
+        business=business,
+    )
+    return change_log
 
 
 @transaction.atomic
@@ -226,6 +237,7 @@ def save_business_pathway(
                 PathwayChangeLog.Action.STEP_ADDED,
                 code,
                 actor=actor,
+                business_id=profile.business_id,
             )
 
         elif previous.order != step["order"]:
@@ -239,6 +251,7 @@ def save_business_pathway(
                     "new_order": step["order"],
                 },
                 actor,
+                business_id=profile.business_id,
             )
 
     for code in sorted(set(old_steps) - set(codes)):
@@ -254,6 +267,7 @@ def save_business_pathway(
                 "previous_version": current.version_number,
             },
             actor,
+            business_id=profile.business_id,
         )
 
     _log(
@@ -265,6 +279,7 @@ def save_business_pathway(
             "step_count": len(codes),
         },
         actor=actor,
+        business_id=profile.business_id,
     )
 
     pathway.current_version = version
@@ -365,6 +380,7 @@ def update_pathway_step_status(
                 "notes_updated": old_notes != step.notes,
             },
             actor,
+            business_id=step.version.pathway.business_profile.business_id,
         )
 
     required = pathway.current_version.steps.filter(

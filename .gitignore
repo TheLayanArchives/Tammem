@@ -19,6 +19,7 @@ db.sqlite3
 *.log
 media/
 staticfiles/
+private_documents/
 
 # VS Code
 .vscode/

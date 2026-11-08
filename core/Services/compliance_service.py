@@ -12,6 +12,10 @@ from core.models import (
     Reminder,
     UserEmailVerification,
 )
+from core.Services.business_timeline import (
+    record_business_timeline_event,
+    timeline_timestamp_key,
+)
 
 
 def get_business_compliance_calendar(*, actor, business_id, today=None):
@@ -342,7 +346,7 @@ def sync_license_renewal_event(license_record):
         event.save(update_fields=["status", "updated_at"])
         _sync_event_reminders(event)
 
-    event, _ = ComplianceEvent.objects.get_or_create(
+    event, created = ComplianceEvent.objects.get_or_create(
         license_record=license_record,
         event_type=ComplianceEvent.EventType.RENEWAL,
         due_date=license_record.expiry_date,
@@ -351,6 +355,19 @@ def sync_license_renewal_event(license_record):
             "status": ComplianceEvent.Status.OPEN,
         },
     )
+    if created:
+        record_business_timeline_event(
+            business_id=event.business_id,
+            business=license_record.business,
+            event_type="COMPLIANCE_EVENT_CREATED",
+            source_type="COMPLIANCE_EVENT",
+            source_identifier=str(event.pk),
+            origin="SYSTEM",
+            occurred_at=event.created_at,
+            metadata={"due_date": event.due_date.isoformat()},
+            destination={"type": "COMPLIANCE_CALENDAR", "compliance_event_id": event.pk},
+            using=event._state.db or "default",
+        )
 
     if event.status == ComplianceEvent.Status.CANCELLED:
         event.status = ComplianceEvent.Status.OPEN
@@ -401,6 +418,20 @@ def complete_compliance_event(*, actor, event_id):
             "completed_by",
             "updated_at",
         ])
+        record_business_timeline_event(
+            business_id=event.business_id,
+            business=event.business,
+            event_type="COMPLIANCE_EVENT_RESOLVED",
+            source_type="COMPLIANCE_EVENT",
+            source_identifier=str(event.pk),
+            actor=actor,
+            origin="USER_ACTION",
+            occurred_at=event.completed_at,
+            metadata={"due_date": event.due_date.isoformat()},
+            destination={"type": "COMPLIANCE_CALENDAR", "compliance_event_id": event.pk},
+            event_sequence=timeline_timestamp_key(event.completed_at),
+            using=event._state.db or "default",
+        )
         _sync_event_reminders(event)
 
     return event

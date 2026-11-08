@@ -17,6 +17,15 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 from core.views import (
+    business_document_detail,
+    business_document_download,
+    business_documents,
+    business_regulatory_radar,
+    business_next_best_action,
+    business_missing_information,
+    business_timeline,
+)
+from core.views import (
     business_email_reminder_preference,
     business_compliance_calendar,
     business_monitoring_summary,
@@ -52,6 +61,41 @@ urlpatterns = [
         'api/businesses/<int:business_id>/licenses/',
         business_licenses,
         name='business-licenses',
+    ),
+    path(
+        'api/businesses/<int:business_id>/documents/',
+        business_documents,
+        name='business-documents',
+    ),
+    path(
+        'api/documents/<uuid:document_id>/',
+        business_document_detail,
+        name='business-document-detail',
+    ),
+    path(
+        'api/documents/<uuid:document_id>/download/',
+        business_document_download,
+        name='business-document-download',
+    ),
+    path(
+        'api/businesses/<int:business_id>/regulatory-radar/',
+        business_regulatory_radar,
+        name='business-regulatory-radar',
+    ),
+    path(
+        'api/businesses/<int:business_id>/next-best-action/',
+        business_next_best_action,
+        name='business-next-best-action',
+    ),
+    path(
+        'api/businesses/<int:business_id>/missing-information/',
+        business_missing_information,
+        name='business-missing-information',
+    ),
+    path(
+        'api/businesses/<int:business_id>/timeline/',
+        business_timeline,
+        name='business-timeline',
     ),
     path(
         'api/account/email-verification/',
