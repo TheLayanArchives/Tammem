@@ -1,0 +1,156 @@
+{
+  "breadcrumbAria": "Breadcrumb",
+  "crumbJourney": "My journey",
+  "crumbPathway": "Setup pathway",
+  "title": "Your business setup pathway",
+  "lead": "These are the government services your business needs, ordered by their requirements. Each step unlocks when the steps it depends on are complete, and several steps can be available at the same time.",
+  "sample": {
+    "title": "Sample pathway:",
+    "text": "This is illustrative data for a fictional café, shown only to demonstrate the design. It is not an official pathway generated from your answers.",
+    "stepText": "This content is illustrative and only demonstrates the design; it is not an official requirement. The government platform is the final reference."
+  },
+  "stats": { "services": "Services", "mandatory": "Mandatory", "optional": "Optional" },
+  "progress": {
+    "title": "Setup completion",
+    "count": "{{done}} of {{total}} mandatory steps",
+    "aria": "{{done}} of {{total}} mandatory steps completed",
+    "optional": "Optional steps: {{done}} of {{total}} · not counted in the percentage",
+    "msgDone": "Congratulations! All mandatory steps are complete and your business is ready to launch.",
+    "msgStart": "Let's begin! Your first available step is: {{step}}.",
+    "msgEarly": "A great start — you've finished the first core steps. Keep going.",
+    "msgMiddle": "You're about halfway there. Every step brings you closer to opening.",
+    "msgAlmost_one": "Almost there! Just 1 step left.",
+    "msgAlmost_other": "Almost there! Just {{count}} steps left."
+  },
+  "status": { "completed": "Completed", "in_progress": "In progress", "available": "Available now", "locked": "Locked" },
+  "statusShort": { "completed": "Completed", "in_progress": "In progress", "available": "Available", "locked": "Locked" },
+  "requirement": { "required": "Mandatory", "conditional": "Mandatory for you", "optional": "Optional" },
+  "next": {
+    "title": "What's next?",
+    "inProgress": "In progress — finish preparing the documents",
+    "available": "Available now — its requirements are met",
+    "go": "Go to step",
+    "alsoAvailable_one": "You can also work on 1 other available step in parallel.",
+    "alsoAvailable_other": "You can also work on {{count}} other available steps in parallel."
+  },
+  "meta": {
+    "duration": "Expected time",
+    "fee": "Fees",
+    "documents_one": "1 required document",
+    "documents_other": "{{count}} required documents"
+  },
+  "card": {
+    "docsPrep": "Preparing documents",
+    "docsReady": "{{ready}} of {{total}} ready",
+    "start": "Start this step",
+    "markDone": "I've completed this step",
+    "continue": "Continue instructions",
+    "details": "View details",
+    "platformAria": "Open {{platform}} in a new window",
+    "doneOn": "You confirmed it on {{date}}"
+  },
+  "prereq": {
+    "unlocksAfter": "Unlocks after:",
+    "dependsOn": "Depends on:",
+    "dependsOnAll": "Depends on completing all of:"
+  },
+  "business": {
+    "kicker": "Your business",
+    "legalEntity": "Entity",
+    "activity": "Activity",
+    "city": "City",
+    "employees": "Employees",
+    "startDate": "Expected start",
+    "editAnswers": "Edit answers",
+    "editNote": "Editing your answers rebuilds the pathway and keeps the steps you've completed."
+  },
+  "legend": {
+    "title": "Status guide",
+    "completed": "You confirmed it's done",
+    "in_progress": "You've started it",
+    "available": "Its requirements are met",
+    "locked": "Waiting for other steps"
+  },
+  "actions": {
+    "notConnected": "Updating your progress isn't connected to the server yet, so the step's status didn't change.",
+    "failed": "Couldn't save the change. Please try again shortly."
+  },
+  "complete": {
+    "title": "All mandatory steps are complete",
+    "text": "Your business is ready to launch. Track your licenses and renewals from the business dashboard.",
+    "cta": "Go to the dashboard"
+  },
+  "list": {
+    "title": "Pathway steps",
+    "filterAria": "Filter steps",
+    "filterEmpty": "No steps with this status right now.",
+    "disclaimer": "Each step's status shows what you confirmed in Tammem, not the status of your request on the government platform. Track your actual requests on the official platform."
+  },
+  "filters": { "all": "All", "available": "Available", "in_progress": "In progress", "completed": "Completed", "locked": "Locked" },
+  "states": {
+    "loading": "Loading your pathway",
+    "errorTitle": "Couldn't load your pathway",
+    "errorText": "Something went wrong while connecting to the server. Your progress is safe; please try again shortly.",
+    "retry": "Try again",
+    "notFoundTitle": "There's no pathway for this business yet",
+    "notFoundText": "Complete the questionnaire first so your business's setup pathway can be built.",
+    "emptyTitle": "No services are required for your business right now",
+    "emptyText": "No government service matched your answers. Check that your answers are accurate, or contact support.",
+    "reviewAnswers": "Review answers",
+    "stepNotFoundTitle": "We couldn't find this step in your pathway",
+    "stepNotFoundText": "Your pathway may have changed after you edited your answers. Go back to the pathway to see the current steps.",
+    "stepErrorTitle": "Couldn't load the step details"
+  },
+  "details": {
+    "position": "Step {{number}} in your pathway",
+    "openPlatform": "Open {{platform}}",
+    "whyApplies": "Why it applies to you",
+    "spec": { "authority": "Responsible authority", "duration": "Expected time", "fee": "Estimated fees", "documents": "Documents" },
+    "docsSpec": "{{required}} required · {{conditional}} depending on activity",
+    "unlocks": "Completing it unlocks:",
+    "alsoNeeds": "also needs {{names}}",
+    "instructionsTitle": "Step-by-step instructions",
+    "instructionsSub": "What you'll do on {{platform}}",
+    "instructionsSubGeneric": "What you'll do on the official platform",
+    "noInstructions": "Detailed instructions for this service will be available soon. For now, please refer to the authority's official platform.",
+    "docsTitle": "Required documents",
+    "docsSub": "Tick what you've prepared before visiting the platform",
+    "docsProgressAria": "Documents ready",
+    "noDocuments": "The document list for this service will be available soon.",
+    "fromStep": "From the “{{step}}” step · {{status}}",
+    "docRequired": "Required",
+    "docConditional": "Depends on activity",
+    "docsNote": "This checklist is only for organising, and your ticks aren't saved until the server is connected. Don't upload documents here — upload them on {{platform}}.",
+    "docsNoteGeneric": "This checklist is only for organising, and your ticks aren't saved until the server is connected. Documents are uploaded on the official platform.",
+    "tipsTitle": "Tips and common mistakes",
+    "backToPathway": "Back to pathway",
+    "lockedTitle": "This step is locked for now",
+    "lockedText": "It unlocks once the requirements above are complete. You can read the instructions and prepare documents now.",
+    "sourceLabel": "Source:",
+    "sourceSample": "Illustrative content for the design demo. Requirements can change; the official platform is the final reference.",
+    "sourceOfficial": "The authority's official platform. Requirements can change; the official platform is the final reference."
+  },
+  "completion": {
+    "officialNote": "Tammem helps you prepare and track your progress ({{ready}} of {{total}} documents ready). Submitting the request and following its official status happen on {{platform}}.",
+    "officialNoteGeneric": "Tammem helps you prepare and track your progress ({{ready}} of {{total}} documents ready). Submitting the request and following its official status happen on the official platform.",
+    "question": "Have you completed this step?",
+    "help": "Once the service has actually been completed on the official platform, confirm the step here.",
+    "startHint": "Start this step first to be able to confirm it.",
+    "lockedHint": "You can confirm this step once it unlocks.",
+    "docsWarn": "You haven't marked all required documents as ready. You can still continue if the service has actually been completed.",
+    "reference": "Reference number",
+    "optional": "(optional)",
+    "expiry": "Expiry date",
+    "required": "(required)",
+    "expiryRequired": "Enter the expiry date so we can remind you to renew",
+    "expiryFuture": "The date must be after today",
+    "confirmText": "I confirm that I completed this service on {{platform}}.",
+    "confirmRequired": "Confirm that you completed the service on the official platform",
+    "submit": "Confirm step completed",
+    "saving": "Saving",
+    "submitHint": "You can edit these details later.",
+    "notConnected": "Confirming completion isn't connected to the server yet, so the step's status didn't change.",
+    "doneTitle": "You confirmed this step",
+    "unlocked": "Steps that depend on it: {{names}}"
+  }
+}

@@ -1,0 +1,100 @@
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  color: #FFFFFF;
+  /* deep purple base + a soft teal glow (bottom-left) + a soft blue glow (top) */
+  background:
+    radial-gradient(circle at 8% 115%, rgba(20, 184, 166, 0.30) 0%, rgba(20, 184, 166, 0) 42%),
+    radial-gradient(circle at 34% -30%, rgba(59, 130, 246, 0.32) 0%, rgba(59, 130, 246, 0) 46%),
+    linear-gradient(135deg, var(--color-hero-from) 0%, var(--color-hero-to) 62%, #352C86 100%);
+}
+
+/* faint dot grid on the art side, fading towards the text */
+.hero__dots {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 55%;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.13) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(to right, #000 0%, transparent 85%);
+  mask-image: linear-gradient(to right, #000 0%, transparent 85%);
+}
+
+.hero__inner {
+  position: relative; /* sits above the dots */
+  padding-block: 32px 36px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.hero__text {
+  flex: 1 1 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.hero__date {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 13px;
+  font-weight: 600;
+  color: #E6E0F7;
+}
+
+.hero__date-icon {
+  color: #5EEAD4;
+}
+
+.hero__title {
+  font-size: var(--fs-hero-title);
+  line-height: 1.25;
+  font-weight: 800;
+}
+
+.hero__subline {
+  max-width: 560px;
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.75;
+  color: #E3DDF5;
+}
+
+.hero__art {
+  flex: 0 1 340px; /* the drawing scales with its box */
+  display: flex;
+  justify-content: center;
+}
+
+.hero__art svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.hero__art-label {
+  fill: #E3DDF5;
+  font-family: var(--font-ar);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* the drawing is decoration only, so phones skip it */
+@media (max-width: 760px) {
+  .hero__art {
+    display: none;
+  }
+
+  .hero__inner {
+    padding-block: 24px 28px;
+  }
+}

@@ -164,6 +164,7 @@ def business_licenses(request, business_id):
         "expiry_date",
         "government_service_id",
         "pathway_step_id",
+        "reminder_enabled",
     }
     if not isinstance(payload, dict):
         return JsonResponse({"detail": "The request body must be a JSON object."}, status=400)
@@ -181,6 +182,12 @@ def business_licenses(request, business_id):
         }, status=400)
 
     parsed_values = {}
+    reminder_enabled = payload.get("reminder_enabled", True)
+    if type(reminder_enabled) is not bool:
+        return JsonResponse({
+            "errors": {"reminder_enabled": ["Enter true or false."]}
+        }, status=400)
+    parsed_values["reminder_enabled"] = reminder_enabled
     for field in ("issuing_authority", "identifier"):
         value = payload.get(field, "")
         if not isinstance(value, str):

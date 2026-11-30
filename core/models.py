@@ -103,9 +103,9 @@ class BusinessProfile(models.Model):
 
     operating_model = models.CharField(max_length=40)
 
-    has_ecommerce = models.BooleanField(default=False)
+    has_ecommerce = models.BooleanField(null=True, blank=True, default=None)
 
-    has_employees = models.BooleanField(default=False)
+    has_employees = models.BooleanField(null=True, blank=True, default=None)
 
     has_non_saudi_employees = models.BooleanField(
         null=True,
@@ -117,7 +117,7 @@ class BusinessProfile(models.Model):
         blank=True,
     )
 
-    is_manufacturer = models.BooleanField(default=False)
+    is_manufacturer = models.BooleanField(null=True, blank=True, default=None)
 
     needs_sector_license = models.BooleanField(
         null=True,
@@ -1092,6 +1092,10 @@ class LicenseRecord(models.Model):
 
     issue_date = models.DateField(null=True, blank=True)
     expiry_date = models.DateField(null=True, blank=True)
+    reminder_enabled = models.BooleanField(
+        default=True,
+        help_text="The business owner opted in to in-app expiry reminders for this record.",
+    )
 
     verification_status = models.CharField(
         max_length=30,
@@ -1202,6 +1206,35 @@ class ComplianceEvent(models.Model):
         return f"{self.event_type} due {self.due_date} for {self.business}"
 
 
+class UserCalendarEvent(models.Model):
+    """A user-created calendar item, separate from license expiry records."""
+
+    business = models.ForeignKey(
+        Business,
+        on_delete=models.CASCADE,
+        related_name="user_calendar_events",
+    )
+    title = models.CharField(max_length=60)
+    event_date = models.DateField()
+    note = models.CharField(max_length=140, blank=True)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="created_calendar_events",
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["event_date", "id"]
+        indexes = [models.Index(fields=["business", "event_date"], name="usercal_business_date_idx")]
+
+    def __str__(self):
+        return f"{self.title} on {self.event_date}"
+
+
 class Reminder(models.Model):
     class Channel(models.TextChoices):
         IN_APP = "IN_APP", "In-app"
@@ -1286,6 +1319,55 @@ class UserEmailVerification(models.Model):
 
     def __str__(self):
         return f"Email verification for user {self.user_id}"
+
+
+class UserContact(models.Model):
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="tammem_contact",
+    )
+    phone = models.CharField(max_length=16, unique=True)
+    phone_verified = models.BooleanField(default=False)
+    terms_accepted_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"Contact for user {self.user_id}"
+
+
+class PhoneVerificationChallenge(models.Model):
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="phone_verification_challenge",
+    )
+    phone = models.CharField(max_length=16, db_index=True)
+    code_hash = models.CharField(max_length=128)
+    expires_at = models.DateTimeField()
+    last_sent_at = models.DateTimeField()
+    attempts = models.PositiveSmallIntegerField(default=0)
+    resends = models.PositiveSmallIntegerField(default=0)
+    terms_accepted_at = models.DateTimeField()
+    verified_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"Phone verification for user {self.user_id}"
+
+
+class OtpRateLimitBucket(models.Model):
+    """Short-lived per-IP OTP request counter; the IP itself is never stored."""
+
+    key_hash = models.CharField(max_length=64, unique=True)
+    window_started_at = models.DateTimeField(db_index=True)
+    request_count = models.PositiveIntegerField(default=0)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"OTP rate limit bucket {self.key_hash[:12]}"
 
 
 def document_upload_path(instance, filename):

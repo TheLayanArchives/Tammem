@@ -1,0 +1,115 @@
+{
+  "header": {
+    "breadcrumbAria": "Breadcrumb",
+    "crumbHome": "Home",
+    "title": "Account Settings",
+    "subtitle": "Manage your personal information and account security."
+  },
+  "nav": {
+    "aria": "Settings sections"
+  },
+  "sections": {
+    "personal": {
+      "title": "Personal Information",
+      "description": "Update your name and the contact details linked to your account."
+    },
+    "security": {
+      "title": "Security",
+      "description": "Change the password you use to sign in."
+    },
+    "notifications": {
+      "title": "Notifications",
+      "description": "Control whether you receive TAMMEM alerts."
+    },
+    "account": {
+      "title": "Account Management",
+      "description": "Log out or request to delete your account."
+    }
+  },
+  "menu": {
+    "buttonAria": "Account menu: {{name}}",
+    "aria": "Account menu",
+    "settings": "Account Settings",
+    "logout": "Log Out"
+  },
+  "personal": {
+    "fullName": "Full Name",
+    "email": "Email Address",
+    "phone": "Mobile Number",
+    "phoneHint": "Example: 5XXXXXXXX",
+    "phoneChangeHint": "To change your mobile number, you'll be asked to verify the new number with a code sent to it."
+  },
+  "security": {
+    "currentPassword": "Current Password",
+    "newPassword": "New Password",
+    "confirmPassword": "Confirm New Password",
+    "show": "Show password",
+    "hide": "Hide password",
+    "rulesAria": "Password requirements",
+    "rules": {
+      "length": "At least 12 characters",
+      "letter": "At least one English letter",
+      "digit": "At least one number"
+    },
+    "ruleMet": "(met)",
+    "ruleNotMet": "(not met)",
+    "submit": "Change Password"
+  },
+  "notifications": {
+    "title": "Enable Notifications",
+    "description": "Receive TAMMEM notifications about your business, such as renewal reminders and important requirements.",
+    "on": "On",
+    "off": "Off",
+    "localNote": "For now your choice only appears on this page; it won't be saved to your account until the platform is connected to the server."
+  },
+  "logout": {
+    "title": "Log Out",
+    "description": "Sign out of your account on this device."
+  },
+  "delete": {
+    "title": "Delete Account",
+    "description": "Request to delete your account and the businesses and data linked to it.",
+    "dialogTitle": "Delete your account?",
+    "dialogText": "If you delete your account, you won't be able to access TAMMEM with it. This may include:",
+    "items": [
+      "Your saved businesses",
+      "Your questionnaire answers",
+      "Your establishment pathways and progress"
+    ],
+    "policy": "Deletion requests and the data linked to your account are handled according to the Privacy Policy.",
+    "confirm": "I understand that deleting my account will remove my access to my businesses and their data.",
+    "submit": "Delete Account"
+  },
+  "actions": {
+    "save": "Save Changes",
+    "saving": "Sending…",
+    "sending": "Sending…",
+    "cancel": "Cancel"
+  },
+  "errors": {
+    "nameRequired": "Enter your full name",
+    "nameFull": "Enter your first and last name",
+    "emailRequired": "Enter your email address",
+    "emailInvalid": "Invalid email format, e.g. name@email.com",
+    "phoneRequired": "Enter your mobile number",
+    "phoneInvalid": "Enter 9 digits starting with 5, e.g. 512345678",
+    "currentRequired": "Enter your current password",
+    "newRequired": "Enter a new password",
+    "newRules": "The new password doesn't meet the requirements",
+    "newSame": "Choose a password different from your current one",
+    "confirmRequired": "Re-enter the new password",
+    "confirmMismatch": "The passwords don't match"
+  },
+  "notices": {
+    "saveNotConnected": "Changes were not saved: saving account details isn't available yet because the platform isn't connected to the server.",
+    "passwordNotConnected": "Your password was not changed: this isn't available yet because the platform isn't connected to the server.",
+    "logoutNotConnected": "You were not logged out: this isn't available yet because sign-in isn't connected to the server.",
+    "deleteNotConnected": "Your account was not deleted: this isn't available yet because the platform isn't connected to the server.",
+    "failed": "Something went wrong. Please try again shortly."
+  },
+  "states": {
+    "loading": "Loading your account details",
+    "error": "Couldn't load your account details.",
+    "retry": "Try again"
+  }
+}

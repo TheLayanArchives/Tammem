@@ -1,0 +1,173 @@
+
+/* ---------- base card ---------- */
+.action-card {
+  /* each variant sets these 7 variables; the rest of the CSS just uses them */
+  --card-fg: var(--color-primary);
+  --card-band: linear-gradient(135deg, #EDE6FA 0%, #F6F2FD 100%);
+  --card-deco: rgba(75, 46, 131, 0.13);
+  --card-tile-border: #E2D9F3;
+  --card-dot: var(--color-primary);
+  --card-btn: var(--color-primary);
+  --card-surface: var(--color-surface);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: var(--radius-xl);
+  background: var(--card-surface);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--color-ink);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.action-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.action-card:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* ---------- coloured top band ---------- */
+.action-card__band {
+  position: relative;
+  height: 92px;
+  padding: var(--space-2) 20px;
+  background: var(--card-band);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+/* big faded copy of the icon in the corner */
+.action-card__deco {
+  position: absolute;
+  left: -24px;
+  top: -26px;
+  color: var(--card-deco);
+}
+
+.action-card__tile {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1px solid var(--card-tile-border);
+  box-shadow: 0 12px 24px -16px rgba(27, 21, 48, 0.45);
+  color: var(--card-fg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-card__badge {
+  position: relative;
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: #FFFFFF;
+  color: var(--card-fg);
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 6px 14px -10px rgba(27, 21, 48, 0.5);
+}
+
+/* ---------- body ---------- */
+.action-card__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2) 20px 20px;
+}
+
+.action-card__title {
+  font-size: 20px;
+  line-height: 1.4;
+  font-weight: 800;
+}
+
+.action-card__desc {
+  font-size: var(--fs-body);
+  line-height: 1.7;
+  color: var(--color-text-2);
+}
+
+.action-card__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--color-text-3);
+}
+
+.action-card__meta-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--card-dot);
+}
+
+.action-card__cta {
+  margin-top: auto; /* pushes the button to the bottom so all cards line up */
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: var(--btn-h);
+  padding: 0 18px;
+  border-radius: var(--radius-md);
+  background: var(--card-btn);
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 700;
+  transition: filter 0.15s ease;
+}
+
+.action-card:hover .action-card__cta {
+  filter: brightness(0.94);
+}
+
+.action-card__arrow {
+  transition: transform 0.18s ease;
+}
+
+.action-card:hover .action-card__arrow {
+  transform: translateX(-4px); /* nudges "forward" in RTL */
+}
+
+/* ---------- colour variants ---------- */
+.action-card--teal {
+  --card-fg: var(--color-accent-text);
+  --card-band: linear-gradient(135deg, #CFF3EE 0%, #DCEBFE 100%);
+  --card-deco: rgba(15, 118, 110, 0.16);
+  --card-tile-border: #BFE8E2;
+  --card-dot: var(--color-accent);
+  --card-btn: var(--color-accent-text);
+}
+
+.action-card--blue {
+  --card-fg: var(--color-secondary-text);
+  --card-band: linear-gradient(135deg, #DCEBFE 0%, #EEF6FF 100%);
+  --card-deco: rgba(29, 78, 216, 0.13);
+  --card-tile-border: #D6E3FA;
+  --card-dot: var(--color-secondary);
+  --card-btn: var(--color-secondary-text);
+}
+
+/* (purple uses the defaults above) */
+
+/* featured = the "start a new business" card */
+.action-card--featured {
+  --card-surface: linear-gradient(180deg, #F0FBF9 0%, #FFFFFF 55%);
+  border: 1.5px solid #A9E5DC;
+}

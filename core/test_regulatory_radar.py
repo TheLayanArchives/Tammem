@@ -184,6 +184,8 @@ class RegulatoryRadarTests(TestCase):
         )
         submit_for_review(actor=self.reviewer, revision=revision)
         publish_revision(actor=self.publisher, revision=revision)
+        update.refresh_from_db()
+        revision.refresh_from_db()
         return update, revision
 
     def activity_condition(self, activity):
@@ -422,7 +424,7 @@ class RegulatoryRadarTests(TestCase):
         self.profile.save(update_fields=["location"])
         state, explanations = evaluate_revision_applicability(revision, self.profile)
         self.assertEqual(state, "NEEDS_CLARIFICATION")
-        self.assertTrue(any("location" in text.lower() for text in explanations))
+        self.assertTrue(any("region" in text.lower() for text in explanations))
 
     def test_unknown_question_answer_is_not_treated_as_not_applicable(self):
         question = Question.objects.create(

@@ -1,0 +1,93 @@
+
+.public-header {
+  z-index: 10;
+  color: #FFFFFF;
+}
+
+/* Landing: floats over the hero, which supplies the purple background */
+.public-header--overlay {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+}
+
+/* Other public pages (login, sign up…): its own dark bar */
+.public-header--solid {
+  position: relative;
+  background: var(--color-nav);
+}
+
+.public-header__inner {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding: 12px var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px var(--space-4);
+}
+
+.public-header__logo img {
+  height: 38px;
+  width: auto;
+}
+
+.public-header__nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 28px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.public-header__link {
+  color: #DCD5F3;
+  text-decoration: none;
+  padding: 8px 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease;
+}
+
+.public-header__link:hover,
+.public-header__link[aria-current='page'] {
+  color: #FFFFFF;
+}
+
+.public-header__link[aria-current='page'] {
+  border-bottom-color: #5EEAD4;
+}
+
+.public-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Tablet & phone: the section links are same-page shortcuts, so we hide
+   them to keep the header to one tidy row; visitors simply scroll. */
+@media (max-width: 1024px) {
+  .public-header__nav {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .public-header__inner {
+    padding-inline: var(--space-2);
+  }
+
+  .public-header__logo img {
+    height: 32px;
+  }
+
+  .public-header__actions {
+    gap: 6px;
+  }
+
+  .public-header__actions .btn--sm {
+    padding: 0 12px;
+    font-size: 14px;
+  }
+}

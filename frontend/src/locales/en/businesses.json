@@ -1,0 +1,64 @@
+{
+  "header": {
+    "breadcrumbAria": "Breadcrumb",
+    "crumbHome": "Home",
+    "title": "My Businesses",
+    "subtitle": "View your businesses and manage each business according to its current stage."
+  },
+  "list": {
+    "title": "My business activities",
+    "count_zero": "No businesses",
+    "count_one": "1 business",
+    "count_other": "{{count}} businesses",
+    "demoNote": "Sample data for demonstration, not from your actual account."
+  },
+  "filters": {
+    "aria": "Filter businesses",
+    "all": "All",
+    "draft": "Draft",
+    "in_progress": "In Progress",
+    "established": "Established"
+  },
+  "status": {
+    "draft": "Draft",
+    "in_progress": "In Progress",
+    "established": "Established"
+  },
+  "progress": {
+    "draft": "{{done}} of {{total}} questions answered",
+    "in_progress": "{{done}} of {{total}} mandatory steps completed"
+  },
+  "card": {
+    "establishedNote": "Setup is complete. Track your licenses and renewals from the dashboard.",
+    "last": {
+      "active_zero": "Last active: today",
+      "active_one": "Last active: 1 day ago",
+      "active_other": "Last active: {{count}} days ago",
+      "visited_zero": "Last visited: today",
+      "visited_one": "Last visited: 1 day ago",
+      "visited_other": "Last visited: {{count}} days ago",
+      "edited_zero": "Last edited: today",
+      "edited_one": "Last edited: 1 day ago",
+      "edited_other": "Last edited: {{count}} days ago"
+    }
+  },
+  "action": {
+    "draft": "Continue Questionnaire",
+    "in_progress": "Continue Establishment",
+    "established": "Open Dashboard",
+    "draftAria": "Continue the questionnaire for {{name}}",
+    "in_progressAria": "Continue establishing {{name}}",
+    "establishedAria": "Open the dashboard for {{name}}"
+  },
+  "states": {
+    "loading": "Loading your businesses",
+    "errorTitle": "Couldn't load your businesses",
+    "errorText": "Something went wrong while connecting to the server. Your businesses are safe; please try again shortly.",
+    "retry": "Try again",
+    "emptyTitle": "You don't have any businesses yet",
+    "emptyText": "When you start establishing a new business from the Home page, it will appear here so you can follow it any time.",
+    "backHome": "Back to Home",
+    "filterEmpty": "No businesses with this status right now.",
+    "showAll": "Show all businesses"
+  }
+}

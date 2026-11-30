@@ -1,0 +1,254 @@
+{
+  "_readme": "DRAFT pending factual and legal review. To finalize: edit placeholders.<key>.text and set pendingReview to false. Use [[key]] inside any text to insert a placeholder. An empty text with pendingReview false inserts nothing.",
+  "meta": {
+    "title": "Terms & Conditions",
+    "intro": "These terms govern your use of TAMMEM. Please read them carefully: they explain what the platform does and doesn’t do, and your responsibilities when using it.",
+    "draft": true,
+    "lastUpdated": {
+      "text": "set on approval",
+      "pendingReview": true
+    }
+  },
+  "placeholders": {
+    "operatorName": {
+      "text": "name of the operator",
+      "pendingReview": true
+    },
+    "eligibility": {
+      "text": "age or legal capacity requirement",
+      "pendingReview": true
+    },
+    "contactChannel": {
+      "text": "approved contact channel",
+      "pendingReview": true
+    },
+    "rightsHolder": {
+      "text": "rights holder",
+      "pendingReview": true
+    },
+    "suspensionProcedure": {
+      "text": "suspension, notice and appeal procedure",
+      "pendingReview": true
+    },
+    "liabilityReview": {
+      "text": "legal review: wording of liability limits in line with Saudi law",
+      "pendingReview": true
+    },
+    "changeNotice": {
+      "text": "notification method",
+      "pendingReview": true
+    },
+    "disputesBody": {
+      "text": "competent body for disputes — legal review",
+      "pendingReview": true
+    }
+  },
+  "sections": [
+    {
+      "id": "acceptance",
+      "title": "Introduction and acceptance",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "By using TAMMEM or creating an account, you agree to these terms and to the Privacy Policy. If you do not agree, please do not use the platform."
+        },
+        {
+          "type": "paragraph",
+          "text": "“TAMMEM”, “we” or “us” in these terms means the operator of the platform: [[operatorName]]."
+        }
+      ]
+    },
+    {
+      "id": "service",
+      "title": "TAMMEM’s services",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "TAMMEM is an independent guidance platform that helps entrepreneurs understand the requirements for establishing a business in Saudi Arabia. It includes:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "A questionnaire whose questions adapt to your business.",
+            "A personalized pathway suggesting the government services that may apply to your business, and their order.",
+            "Information about each step, with links to the official platforms where it is completed.",
+            "A single place to follow your businesses and progress."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "TAMMEM is not a government authority. It does not issue commercial registrations, licenses or permits, and it does not submit applications on your behalf. Some features are still in development and may not be available yet."
+        }
+      ]
+    },
+    {
+      "id": "accounts",
+      "title": "Eligibility and account responsibilities",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "To create an account you must [[eligibility]].",
+            "You are responsible for keeping your password confidential and for activity carried out through your account.",
+            "Tell us immediately if you suspect your account is being used without your permission, via [[contactChannel]].",
+            "Your account details must be accurate and up to date, including the mobile number used for verification."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accuracy",
+      "title": "Accuracy of the information you provide",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The suggested pathway relies on the information you provide. You are responsible for the accuracy and completeness of your answers, and for updating them when your business changes; inaccurate information may lead to a pathway that doesn’t suit your business."
+        }
+      ]
+    },
+    {
+      "id": "pathway",
+      "title": "Limits of the personalized pathway",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "The pathway is guidance, built from your answers and the service rules configured on the platform.",
+            "It may not include every requirement that applies to your business, and may not always reflect the latest regulatory updates.",
+            "Pathways differ by business activity, operating model and applicable requirements.",
+            "A step appearing in TAMMEM, or being marked complete, does not mean your application was approved or a license was issued.",
+            "The relevant authority is the final reference for any requirement."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "government",
+      "title": "Government platforms and external services",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Government procedures are completed on the platforms of the relevant authorities. TAMMEM directs you to them but does not control their content, availability, fees or decisions, and your use of them is subject to their own terms and policies."
+        }
+      ]
+    },
+    {
+      "id": "responsibilities",
+      "title": "Your responsibilities",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Use the platform for lawful purposes and in line with these terms.",
+            "Confirm the final requirements with the relevant authorities before making decisions.",
+            "Comply with the regulations in force in Saudi Arabia when establishing and operating your business."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "You must not:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Impersonate anyone or provide misleading information.",
+            "Attempt unauthorized access to the platform, its systems or other users’ accounts.",
+            "Disrupt or overload the platform or interfere with how it works.",
+            "Collect the platform’s content or data by automated means without permission.",
+            "Use the platform for any unlawful activity."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ip",
+      "title": "Intellectual property and content",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Rights in the platform, its design and its guidance content belong to [[rightsHolder]], and may not be copied or republished for commercial purposes without permission."
+        },
+        {
+          "type": "paragraph",
+          "text": "The information you provide about your business remains yours; you allow us to use it as far as needed to provide the service, in line with the Privacy Policy."
+        },
+        {
+          "type": "paragraph",
+          "text": "Names of government authorities and platforms belong to their owners; mentioning them in TAMMEM does not imply any partnership or endorsement."
+        }
+      ]
+    },
+    {
+      "id": "availability",
+      "title": "Service availability and changes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "We aim to keep the platform available, but it may be interrupted or affected temporarily for maintenance or technical reasons. We may add, change or remove features, especially during the current development phase."
+        }
+      ]
+    },
+    {
+      "id": "termination",
+      "title": "Account suspension and termination",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "We may suspend or restrict your account if you breach these terms or misuse the platform: [[suspensionProcedure]]."
+        },
+        {
+          "type": "paragraph",
+          "text": "You can request deletion of your account from Account Settings once that option is available; your data will then be handled according to the Privacy Policy."
+        }
+      ]
+    },
+    {
+      "id": "liability",
+      "title": "Limitations and disclaimers",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Information on TAMMEM is provided as general guidance and is not legal or professional advice."
+        },
+        {
+          "type": "paragraph",
+          "text": "TAMMEM does not guarantee that government authorities will approve your applications, that your business complies with every requirement, or that the pathway covers everything that applies to you."
+        },
+        {
+          "type": "paragraph",
+          "text": "[[liabilityReview]]"
+        }
+      ]
+    },
+    {
+      "id": "changes",
+      "title": "Changes to these terms",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "We may update these terms from time to time. The last-updated date is shown at the top of the page, and we will tell you about significant changes via [[changeNotice]]. Continuing to use the platform after changes take effect means you accept them."
+        }
+      ]
+    },
+    {
+      "id": "law",
+      "title": "Applicable law and contact",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "These terms are governed by the laws of the Kingdom of Saudi Arabia [[disputesBody]]."
+        },
+        {
+          "type": "paragraph",
+          "text": "For questions about these terms: [[contactChannel]]."
+        }
+      ]
+    }
+  ]
+}

@@ -98,6 +98,7 @@ def create_license_record(
     expiry_date=None,
     government_service_id=None,
     pathway_step_id=None,
+    reminder_enabled=True,
 ):
     """Create an unverified license record for a business the actor owns."""
 
@@ -158,6 +159,7 @@ def create_license_record(
         identifier=identifier.strip(),
         issue_date=issue_date,
         expiry_date=expiry_date,
+        reminder_enabled=reminder_enabled,
         created_by=actor,
     )
     record.full_clean()
@@ -188,6 +190,7 @@ def list_license_records(*, actor, business_id):
         .filter(business=business)
         .select_related(
             "government_service",
+            "government_service__authority",
             "pathway_step__version",
         )
         .order_by("expiry_date", "id")
@@ -220,13 +223,20 @@ def serialize_license_record_data(record, *, today=None):
         "expiry_date": (
             record.expiry_date.isoformat() if record.expiry_date else None
         ),
+        "reminder_enabled": record.reminder_enabled,
         "expiry_status": expiry_status,
         "verification_status": record.verification_status,
         "government_service": (
             {
                 "code": service.code,
+                "name_ar": service.name_ar,
                 "name_en": service.name_en,
                 "official_url": service.official_url,
+                "authority": {
+                    "code": service.authority.code,
+                    "name_ar": service.authority.name_ar,
+                    "name_en": service.authority.name_en,
+                },
             }
             if service is not None
             else None
@@ -270,6 +280,7 @@ def update_license_record(
     identifier=_UNSET,
     issue_date=_UNSET,
     expiry_date=_UNSET,
+    reminder_enabled=_UNSET,
 ):
     """Update an owned record without allowing ownership or verification changes."""
 
@@ -280,6 +291,7 @@ def update_license_record(
         "identifier": record.identifier,
         "issue_date": record.issue_date,
         "expiry_date": record.expiry_date,
+        "reminder_enabled": record.reminder_enabled,
     }
 
     if license_type is not _UNSET:
@@ -292,6 +304,8 @@ def update_license_record(
         record.issue_date = issue_date
     if expiry_date is not _UNSET:
         record.expiry_date = expiry_date
+    if reminder_enabled is not _UNSET:
+        record.reminder_enabled = bool(reminder_enabled)
 
     service = record.government_service
     if service is None and record.pathway_step_id:

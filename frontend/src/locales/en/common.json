@@ -1,0 +1,48 @@
+{
+  "app": {
+    "logoAlt": "Tammem تمّم",
+    "homeAria": "Tammem — Home"
+  },
+  "language": {
+    "switchLabel": "ع",
+    "switchAria": "التبديل إلى العربية"
+  },
+  "nav": {
+    "ariaLabel": "Main menu",
+    "home": "Home",
+    "businesses": "My Businesses",
+    "guide": "Setup Guide",
+    "help": "Help"
+  },
+  "header": {
+    "notifications": "Notifications",
+    "account": "Account: {{name}}"
+  },
+  "footer": {
+    "disclaimer": "© {{year}} Tammem. Information is for guidance only; official procedures are completed on government platforms.",
+    "ariaLabel": "Footer links",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "contact": "Contact us"
+  },
+  "status": {
+    "draft": "Draft",
+    "in_progress": "Under establishment",
+    "established": "Established"
+  },
+  "actions": {
+    "backHome": "Back to Home",
+    "continueBusiness": "Continue"
+  },
+  "pages": {
+    "comingSoon": "This page will be built in an upcoming step.",
+    "questionnaire": "Questionnaire",
+    "businesses": "My Businesses",
+    "setupDashboard": "Business dashboard · Under establishment",
+    "dashboard": "Business dashboard",
+    "businessProfile": "Business Profile",
+    "guide": "Setup Guide",
+    "help": "Help",
+    "notFound": "Page not found"
+  }
+}

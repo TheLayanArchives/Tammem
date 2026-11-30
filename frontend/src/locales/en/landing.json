@@ -1,0 +1,151 @@
+{
+  "header": {
+    "homeAria": "Tammem — Home",
+    "logoAlt": "Tammem تمّم",
+    "navAria": "Main menu",
+    "home": "Home",
+    "how": "How it works",
+    "features": "Features",
+    "who": "Who it's for",
+    "faq": "FAQ",
+    "login": "Log in",
+    "signup": "Get started"
+  },
+
+  "hero": {
+    "eyebrow": "Your practical guide to starting a business in Saudi Arabia",
+    "titleStart": "From idea to commercial registration, ",
+    "titleHighlight": "with a clear pathway",
+    "titleEnd": " built for your business",
+    "text": "Answer a few short questions about your business, and Tammem builds a personalised pathway showing the government services you need, their order, and what each one requires, with direct links to the official platforms.",
+    "primaryCta": "Get started",
+    "secondaryCta": "How does Tammem work?",
+    "perks": ["Based on official sources", "Arabic-first"]
+  },
+
+  "preview": {
+    "ariaLabel": "Example of a personalised pathway",
+    "label": "Your personalised pathway",
+    "business": "Café · Limited liability company · Jeddah",
+    "progress": "2 of 6 steps",
+    "steps": [
+      { "id": "cr", "title": "Issue commercial registration", "sub": "Ministry of Commerce", "status": "Completed" },
+      { "id": "license", "title": "Issue commercial license", "sub": "Balady platform", "status": "In progress", "docs": "3 of 5 documents" },
+      { "id": "qiwa", "title": "Register on Qiwa", "sub": "Requirements met", "status": "Available now" },
+      { "id": "civil", "title": "Civil Defense safety certificate", "sub": "Requires first: commercial license", "status": "Locked" }
+    ],
+    "reminderTitle": "Renewal reminder",
+    "reminderText": "Commercial license expires in 61 days"
+  },
+
+  "platforms": {
+    "title": "We guide you straight to the official platforms",
+    "items": ["Ministry of Commerce", "Balady", "Qiwa", "Zakat, Tax and Customs Authority", "Social Insurance (GOSI)", "Saudi Business Center"]
+  },
+
+  "how": {
+    "eyebrow": "How does Tammem work?",
+    "title": "Four stages from your first question to running an established business",
+    "text": "Questions and services change based on your activity, location and legal entity, so you only see what applies to you.",
+    "steps": [
+      { "id": "answer", "title": "Answer questions about your business", "text": "Entity type, activity, city and hiring. The next questions depend on your answers." },
+      { "id": "pathway", "title": "Get your personalised pathway", "text": "An ordered list of the government services you need, and what must be done before each step." },
+      { "id": "execute", "title": "Complete it on the official platforms", "text": "Step-by-step instructions, a document checklist, and a direct link to each service." },
+      { "id": "follow", "title": "Keep track after establishment", "text": "License expiry dates, renewal reminders, and regulatory updates that affect you." }
+    ]
+  },
+
+  "features": {
+    "eyebrow": "Why Tammem?",
+    "title": "Everything you need to set up your business, in one place",
+    "text": "Instead of jumping between dozens of pages, Tammem brings together the steps, requirements and links for your exact situation.",
+    "cta": "Create your pathway",
+    "items": [
+      { "id": "pathway", "title": "A pathway that fits your business", "text": "A café or a tech consultancy? Each activity has its own services and order." },
+      { "id": "prerequisites", "title": "Clear requirements for every step", "text": "A step unlocks when its actual requirements are met, not because of its number." },
+      { "id": "documents", "title": "A ready document checklist", "text": "Prepare your papers before visiting the platform, and track what you've completed." },
+      { "id": "links", "title": "Direct official links", "text": "We take you to the right service page on the government platform." },
+      { "id": "progress", "title": "Track your progress", "text": "See what you've done and which step is available to you next." },
+      { "id": "updates", "title": "Regulatory updates that matter to you", "text": "We only show changes that affect your business, with a link to the source." }
+    ]
+  },
+
+  "who": {
+    "eyebrow": "Who is Tammem for?",
+    "title": "For anyone starting a business in the Kingdom",
+    "text": "No previous experience with government procedures needed. We lay out the path whatever your business type.",
+    "items": [
+      { "id": "cafes", "title": "Café and restaurant owners", "text": "Commercial license, health requirements and Civil Defense, in a clear order." },
+      { "id": "consultants", "title": "Consultants and freelancers", "text": "An office or remote work? We only show what applies to your case." },
+      { "id": "stores", "title": "Store owners", "text": "Online store or retail shop, plus import and customs requirements when needed." },
+      { "id": "firstTime", "title": "First-time entrepreneurs", "text": "From choosing a legal entity to your first renewal, step by step and without the hassle." }
+    ]
+  },
+
+  "after": {
+    "eyebrow": "After establishment",
+    "title": "Once your business is running, Tammem stays with you",
+    "text": "Your page shifts from tracking setup to tracking your business: your licenses and their expiry dates, the actions you need to take, and new regulations.",
+    "points": ["A reminder before every license or certificate expires", "Required actions, ordered by priority", "Regulatory updates for your sector"],
+    "preview": {
+      "ariaLabel": "Example of the business dashboard after establishment",
+      "headline": "Your business is running, and two things need your attention",
+      "statusLabel": "Business status",
+      "statusValue": "Running",
+      "attentionLabel": "Needs attention",
+      "attentionValue": "2 items",
+      "licensesLabel": "Your licenses",
+      "renewTitle": "Renew the Civil Defense certificate",
+      "renewText": "15 days left until it expires",
+      "crTitle": "Commercial registration",
+      "crText": "Valid · 351 days left",
+      "crBadge": "Valid",
+      "note": "Sample data"
+    }
+  },
+
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Questions before you start",
+    "items": [
+      { "id": "services", "q": "Does Tammem provide the government services itself?", "a": "No. Tammem is a guidance platform: it shows you the services you need, their order and their requirements, then takes you to the official platform to submit your application. The actual status of your application appears on the government platform itself." },
+      { "id": "questions", "q": "Why do the questions differ from person to person?", "a": "Because each answer decides what comes next. Someone who chooses a café will see questions about health requirements, and someone who doesn't plan to hire won't see employment questions." },
+      { "id": "edit", "q": "Can I change my answers later?", "a": "Yes. Your pathway is rebuilt automatically from your new answers, and the steps you've already completed are kept." },
+      { "id": "pricing", "q": "Is the platform free?", "a": "[Confirm pricing policy] — Fees for the government services themselves are paid to the relevant authority through its platform." }
+    ]
+  },
+
+  "cta": {
+    "logoAlt": "Tammem",
+    "title": "Ready to start your business?",
+    "text": "Five minutes of questions is all it takes to see your full pathway, with every step and its requirements.",
+    "primary": "Get started",
+    "secondary": "I have an account"
+  },
+
+  "footer": {
+    "logoAlt": "Tammem تمّم",
+    "about": "Your path to starting a business in Saudi Arabia. A guidance platform that helps entrepreneurs understand the setup steps and reach the official services.",
+    "platformTitle": "Platform",
+    "how": "How it works",
+    "features": "Features",
+    "who": "Who it's for",
+    "after": "After establishment",
+    "helpTitle": "Help",
+    "faq": "FAQ",
+    "contact": "Contact us",
+    "resources": "Resources",
+    "legalTitle": "Legal",
+    "privacy": "Privacy policy",
+    "terms": "Terms and conditions",
+    "rights": "© {{year}} Tammem. All rights reserved.",
+    "independent": "Tammem is an independent platform and is not affiliated with any government authority."
+  },
+
+  "placeholder": {
+    "login": "Log in",
+    "signup": "Create an account",
+    "text": "This page will be built in an upcoming step.",
+    "back": "Back to the home page"
+  }
+}

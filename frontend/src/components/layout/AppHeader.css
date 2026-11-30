@@ -1,0 +1,154 @@
+
+.app-header {
+  position: relative;
+  z-index: 5;
+  background: var(--color-nav);
+}
+
+.app-header__inner {
+  max-width: var(--header-max);
+  margin-inline: auto;
+  padding: 10px var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px var(--space-4);
+}
+
+.app-header__start {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px var(--space-5);
+}
+
+.app-header__logo img {
+  height: 36px;
+  width: auto;
+}
+
+.app-header__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.app-header__link {
+  color: #CFC8E4;
+  text-decoration: none;
+  padding: 8px 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease;
+}
+
+.app-header__link:hover {
+  color: #FFFFFF;
+}
+
+/* NavLink adds .active automatically on the current route */
+.app-header__link.active {
+  color: #FFFFFF;
+  border-bottom-color: #5EEAD4;
+}
+
+.app-header__end {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.app-header__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: var(--btn-h-sm);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.app-header__btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.app-header__btn--lang {
+  padding: 0 12px;
+  font-family: var(--font-en);
+  font-size: 14px;
+}
+
+.app-header__btn--icon {
+  width: var(--btn-h-sm);
+}
+
+.app-header__account {
+  gap: 10px;
+  padding-inline: 6px 12px;
+}
+
+.app-header__avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  background: #FFFFFF;
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+
+/* Tablet & phone:
+   First row: logo + account/language/notification controls
+   Second row: navigation links */
+@media (max-width: 960px) {
+  .app-header__inner {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 6px 12px;
+    padding: 8px var(--space-2) 4px;
+  }
+
+  .app-header__start {
+    display: contents;
+  }
+
+  .app-header__end {
+    justify-self: end;
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .app-header__nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: space-between;
+    gap: 2px 12px;
+    font-size: 14px;
+  }
+}
+
+/* Phones: smaller logo, comfortable touch targets */
+@media (max-width: 680px) {
+  .app-header__logo img {
+    height: 32px;
+  }
+
+  .app-header__btn {
+    height: var(--tap-min);
+  }
+
+  .app-header__btn--icon {
+    width: var(--tap-min);
+  }
+}

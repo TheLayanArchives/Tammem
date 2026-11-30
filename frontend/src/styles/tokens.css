@@ -1,0 +1,92 @@
+/* =========================================================
+   Tammem design tokens
+   The same values we used in the approved designs, stored
+   once as CSS variables. Every component reads from here,
+   so changing a colour here changes it everywhere.
+   ========================================================= */
+:root {
+  /* Brand */
+  --color-primary: #4B2E83;        /* Primary purple */
+  --color-primary-hover: #3A2266;
+  --color-primary-soft: #F1ECFA;   /* lavender tint */
+  --color-secondary: #3B82F6;      /* Secondary blue (decor, icons) */
+  --color-secondary-text: #1D4ED8; /* blue that is safe for text/buttons */
+  --color-accent: #14B8A6;         /* Accent teal (decor, icons) */
+  --color-accent-text: #0F766E;    /* teal that is safe for text/buttons */
+  --color-light-blue: #7DD3FC;
+
+  /* Dark surfaces (signed-in header + hero) */
+  --color-nav: #1E1446;
+  --color-hero-from: #2A1A52;
+  --color-hero-to: #3A2580;
+
+  /* Neutrals */
+  --color-bg: #F4F6FA;
+  --color-surface: #FFFFFF;
+  --color-ink: #1B1530;            /* primary text */
+  --color-text-2: #4A4560;         /* secondary text */
+  --color-text-3: #5E5873;         /* captions / meta */
+  --color-border: #E6E8F0;
+
+  /* Status badges (background / text) */
+  --status-done-bg: #DDF4F1;      --status-done-fg: #0F766E;
+  --status-progress-bg: #EAF2FE;  --status-progress-fg: #1D4ED8;
+  --status-available-bg: #F1ECFA; --status-available-fg: #4B2E83;
+  --status-draft-bg: #EEF0F4;     --status-draft-fg: #4B5263;
+  --status-danger-bg: #FDECEB;    --status-danger-fg: #B42318;
+  --status-warning-bg: #FFF1DE;   --status-warning-fg: #9A4A06;
+
+  /* Typography */
+  --font-ar: 'Cairo', 'Inter', system-ui, sans-serif;
+  --font-en: 'Inter', system-ui, sans-serif;
+
+  /* Spacing (8px grid) */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+
+  /* Radius */
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-card: 0 14px 34px -28px rgba(43, 27, 92, 0.45);
+  --shadow-card-hover: 0 28px 52px -30px rgba(43, 27, 92, 0.55);
+
+  /* Focus ring (accessibility) */
+  --focus-ring: 3px solid var(--color-light-blue);
+
+ 
+  /* Layout */
+  --container-max: 1200px;
+  --header-max: 1320px;
+
+  /* Control sizes (density refinement) */
+  --control-h: 44px;
+  --btn-h: 44px;
+  --btn-h-sm: 40px;
+  --btn-h-lg: 50px;
+  --tap-min: 44px;
+
+  /* Component spacing */
+  --card-pad: 20px;
+  --card-pad-lg: 24px;
+  --section-gap: 32px;
+  --page-pad-bottom: 48px;
+
+  /* Typography */
+  --fs-hero-title: clamp(28px, 3.2vw, 40px);
+  --fs-page-title: clamp(26px, 2.4vw, 30px);
+  --fs-compact-title: clamp(22px, 2vw, 26px);
+  --fs-section: 22px;
+  --fs-body: 15px;
+  --fs-small: 13px;
+}
+
+

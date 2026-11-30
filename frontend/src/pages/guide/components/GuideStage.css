@@ -1,0 +1,232 @@
+
+/* Expandable stage card */
+
+.guide-stage {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  scroll-margin-top: var(--space-3);
+  transition: border-color 0.15s ease;
+}
+
+.guide-stage.is-open {
+  border-color: #D9CFF0;
+}
+
+.guide-stage__heading {
+  margin: 0;
+}
+
+.guide-stage__toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.guide-stage__toggle:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: -3px;
+  border-radius: var(--radius-lg);
+}
+
+.guide-stage__toggle:hover .guide-stage__title {
+  color: var(--color-primary);
+}
+
+.guide-stage__num {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-en);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.guide-stage.is-open .guide-stage__num {
+  background: var(--color-primary);
+  color: #FFFFFF;
+}
+
+.guide-stage__titles {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.guide-stage__kicker {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #6B5A9A;
+}
+
+.guide-stage__title {
+  font-size: 17px;
+  line-height: 1.5;
+  font-weight: 800;
+  color: var(--color-ink);
+  transition: color 0.15s ease;
+}
+
+.guide-stage__summary {
+  font-size: 14px;
+  line-height: 1.65;
+  font-weight: 500;
+  color: var(--color-text-2);
+}
+
+.guide-stage__chevron {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: #F4F2F9;
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.guide-stage.is-open .guide-stage__chevron {
+  transform: rotate(180deg);
+}
+
+/* panel: indented to line up with the title (40px number + 14px gap + 20px padding) */
+.guide-stage__panel {
+  padding: 0 20px 20px;
+  padding-inline-start: 74px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.guide-stage__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.guide-stage__label {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.guide-stage__points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.guide-stage__points li {
+  position: relative;
+  padding-inline-start: 16px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: #3E3852;
+}
+
+.guide-stage__points li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+}
+
+.guide-stage__platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.guide-platform {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid #DCD6EA;
+  background: var(--color-surface);
+  color: var(--color-primary-hover);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.guide-platform:hover {
+  border-color: var(--color-primary);
+  background: #F6F3FB;
+}
+
+.guide-platform__domain {
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 500;
+  color: #6B6680;
+}
+
+.guide-stage__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: #EFF5FF;
+  color: #1E3A8A;
+  font-size: 14px;
+  line-height: 1.75;
+  font-weight: 600;
+}
+
+.guide-stage__note svg {
+  flex: 0 0 auto;
+  margin-top: 3px;
+}
+
+@media (max-width: 680px) {
+  .guide-stage__toggle {
+    gap: 12px;
+    padding: 14px 16px;
+  }
+
+  .guide-stage__num {
+    width: 36px;
+    height: 36px;
+    font-size: 15px;
+  }
+
+  .guide-stage__title {
+    font-size: 16px;
+  }
+
+  .guide-stage__panel {
+    padding: 0 16px 16px;
+  }
+}

@@ -1,0 +1,168 @@
+/* Page-specific contents of the purple brand panels */
+
+/* ---------- Login: sample pathway card ---------- */
+.auth-sample {
+  max-width: 420px;
+  padding: 20px;
+  border-radius: 20px;
+  background: #FFFFFF;
+  color: var(--color-ink);
+  box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.auth-sample__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.auth-sample__title { font-size: 15px; font-weight: 700; }
+.auth-sample__count { font-size: 13px; font-weight: 700; color: var(--color-primary); }
+
+.auth-sample__bar {
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: #EEEAF6;
+  overflow: hidden;
+}
+
+.auth-sample__fill {
+  width: 33%;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+}
+
+.auth-sample__step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1.5px solid var(--color-secondary);
+}
+
+.auth-sample__num {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  background: #EAF2FE;
+  color: #1D4ED8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-en);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.auth-sample__step-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-sample__step-title { font-size: 15px; font-weight: 700; }
+.auth-sample__step-sub   { font-size: 12px; color: var(--color-text-3); }
+
+.auth-sample__badge {
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--status-progress-bg);
+  color: var(--status-progress-fg);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ---------- Login: perks ---------- */
+.auth-perks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px var(--space-3);
+  font-size: 15px;
+  color: #E9E4F7;
+}
+
+.auth-perks li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.auth-perks__icon {
+  flex: 0 0 auto;
+  color: #5EEAD4;
+}
+
+/* ---------- Sign Up: what happens next ---------- */
+.auth-next {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-next li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px var(--space-2);
+  border-radius: var(--space-2);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.auth-next li.is-current {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.auth-next__num {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-en);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.auth-next li.is-current .auth-next__num {
+  border: 0;
+  background: #FFFFFF;
+  color: #2A1A52;
+}
+
+.auth-next__text {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-next__title { font-size: 16px; font-weight: 700; }
+.auth-next__sub   { font-size: 14px; color: #D9D2EE; }
+
+.auth-privacy {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 14px;
+  color: #D9D2EE;
+}

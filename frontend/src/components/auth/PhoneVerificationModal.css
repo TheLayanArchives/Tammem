@@ -1,0 +1,304 @@
+
+/* Phone verification dialog (approved OTP design) */
+
+.otp-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow-y: auto;
+  padding: var(--space-4) var(--space-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(27, 18, 51, 0.55);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px); /* blurs the Sign Up page behind */
+  font-family: var(--font-ar);
+  color: var(--color-ink);
+}
+
+@keyframes otp-pop {
+  from { transform: translateY(8px) scale(0.98); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+
+.otp-modal {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  margin: auto;
+  background: #FFFFFF;
+  border-radius: var(--radius-xl);
+  padding: var(--space-4) 28px var(--space-3);
+  box-shadow: 0 40px 80px -24px rgba(16, 8, 40, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+  animation: otp-pop 0.22s ease-out;
+}
+
+.otp-modal__close {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-end: var(--space-2); /* top-left in Arabic, top-right in English */
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.otp-modal__close:hover {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.otp-modal__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.otp-modal__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.otp-modal__title {
+  font-size: 22px;
+  line-height: 1.4;
+  font-weight: 800;
+}
+
+.otp-modal__desc {
+  font-size: var(--fs-body);
+  line-height: 1.75;
+  color: var(--color-text-2);
+}
+
+.otp-modal__phone-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.otp-modal__phone {
+  font-family: var(--font-en);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.otp-modal__edit {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.otp-modal__edit:hover {
+  text-decoration: underline;
+}
+
+.otp-modal__notice {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: #EAF2FE;
+  color: #1E3A8A;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.otp-modal__form {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.otp-modal__fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.otp-modal__cells {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.otp-cell {
+  width: 100%;
+  min-width: 0;
+  height: 54px;
+  padding: 0;
+  border: 1.5px solid #D5D9E3;
+  border-radius: 12px;
+  background: #FFFFFF;
+  text-align: center;
+  font-family: var(--font-en);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-ink);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.otp-cell.is-filled {
+  border-color: var(--color-primary);
+  background: #FBFAFE;
+}
+
+.otp-cell:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(75, 46, 131, 0.14);
+}
+
+.otp-cell.is-error {
+  border-color: #C2312B;
+  background: #FFFBFB;
+}
+
+.otp-cell.is-error:focus {
+  box-shadow: 0 0 0 4px rgba(194, 49, 43, 0.14);
+}
+
+.otp-cell:disabled {
+  background: #F8F9FB;
+}
+
+.otp-modal__message {
+  min-height: 22px;
+}
+
+.otp-modal__msg {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.otp-modal__msg--error   { color: #B42318; }
+.otp-modal__msg--info    { color: #1E3A8A; }
+.otp-modal__msg--success { color: #0B5E57; }
+
+.otp-modal__verify {
+  width: 100%;
+  height: 56px;
+  border-radius: 14px;
+  font-size: 17px;
+  gap: 10px;
+  box-shadow: 0 8px 20px -10px rgba(75, 46, 131, 0.6);
+}
+
+/* design: a pale disabled state until all 6 digits are entered */
+.otp-modal__verify:disabled {
+  opacity: 1;
+  background: #E4E1EC;
+  color: #6E6880;
+  box-shadow: none;
+}
+
+.otp-modal__verify[aria-busy='true']:disabled {
+  background: var(--color-primary);
+  color: #FFFFFF;
+  cursor: progress;
+}
+
+.otp-modal__resend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 15px;
+  color: var(--color-text-2);
+}
+
+.otp-modal__wait {
+  color: var(--color-text-3);
+}
+
+.otp-modal__timer {
+  font-family: var(--font-en);
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.otp-modal__resend-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.otp-modal__resend-btn:hover {
+  background: var(--color-primary-soft);
+}
+
+.otp-modal__close:focus-visible,
+.otp-modal__edit:focus-visible,
+.otp-modal__resend-btn:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (max-width: 520px) {
+  .otp-modal {
+    padding: 44px 18px 20px;
+    gap: var(--space-2);
+  }
+
+  .otp-modal__cells {
+    gap: 6px;
+  }
+
+  .otp-cell {
+    height: 48px;
+    font-size: 20px;
+    border-radius: 10px;
+  }
+
+  .otp-modal__title {
+    font-size: 20px;
+  }
+}

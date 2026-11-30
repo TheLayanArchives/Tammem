@@ -1,0 +1,132 @@
+/* =========================================================
+   Shared UI classes from the Tammem design system that many
+   pages use: app frame, buttons, loading skeleton.
+   ========================================================= */
+
+/* ---------- App frame (header + page + footer) ---------- */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-shell__main {
+  flex: 1 0 auto; /* pushes the footer to the bottom on short pages */
+}
+
+/* ---------- Buttons ----------
+   <a className="btn btn--primary">…</a>  or  <button className="btn btn--secondary"> */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+/* Edited */
+  gap: var(--space-1);
+  height: var(--btn-h);
+  padding: 0 18px;
+  border-radius: var(--radius-md);
+  border: 0;
+  font-family: var(--font-ar);
+  font-size: 15px;
+/* Edited */
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: #FFFFFF;
+}
+.btn--primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+  color: #FFFFFF;
+}
+
+.btn--secondary {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  border: 1px solid #D9D3EA;
+}
+.btn--secondary:hover:not(:disabled) {
+  background: #F6F3FB;
+  border-color: var(--color-primary);
+}
+
+.btn--blue {
+  background: var(--color-secondary-text);
+  color: #FFFFFF;
+}
+.btn--blue:hover:not(:disabled) {
+  background: #1E40AF;
+}
+
+/* ---------- Loading skeleton ---------- */
+@keyframes skeleton-shimmer {
+  0%   { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #E6E3EE 25%, #F2F0F7 50%, #E6E3EE 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s linear infinite;
+  border-radius: 8px;
+}
+
+
+/* ==========================================
+   Landing Page — Shared Button Styles
+   ========================================== */
+
+/* White button for dark backgrounds */
+.btn--white {
+  background: #FFFFFF;
+  color: #2A1A52;
+  font-weight: 800;
+}
+
+.btn--white:hover:not(:disabled) {
+  background: var(--color-primary-soft);
+  color: #2A1A52;
+}
+
+/* Transparent button for dark backgrounds */
+.btn--ghost-dark {
+  background: rgba(255, 255, 255, 0.06);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn--ghost-dark:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+}
+
+/* Button sizes */
+.btn--sm {
+  height: var(--btn-h-sm);
+  padding: 0 16px;
+  font-size: 14px;
+}
+
+.btn--lg {
+  height: var(--btn-h-lg);
+  padding: 0 24px;
+  border-radius: 14px;
+  font-size: 16px;
+}
+
+/* Keep small buttons touch-friendly on phones */
+@media (max-width: 680px) {
+  .btn--sm {
+    height: var(--tap-min);
+  }
+}
+

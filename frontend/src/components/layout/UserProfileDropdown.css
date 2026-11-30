@@ -1,0 +1,87 @@
+/* Profile menu in the signed-in header (approved design: Page 10).
+   The button itself reuses .app-header__btn / .app-header__account. */
+
+.profile-menu {
+  position: relative;
+}
+
+/* two classes so it wins over .app-header__account (loaded later) */
+.profile-menu .profile-menu__button {
+  padding-inline-end: 10px;
+}
+
+.profile-menu__button.is-open {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.profile-menu__chevron {
+  opacity: 0.8;
+  transition: transform 0.2s ease;
+}
+
+.profile-menu__button.is-open .profile-menu__chevron {
+  transform: rotate(180deg);
+}
+
+/* aligned with the account button's end edge (left in RTL, right in LTR) */
+.profile-menu__list {
+  position: absolute;
+  top: calc(100% + 8px);
+  inset-inline-end: 0;
+  z-index: 30;
+  min-width: 220px;
+  padding: 6px;
+  border-radius: 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 18px 40px -18px rgba(30, 20, 70, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.profile-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.profile-menu__item:hover,
+.profile-menu__item:focus-visible {
+  background: #F6F3FB;
+  color: var(--color-primary);
+}
+
+.profile-menu__item:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: -3px;
+}
+
+.profile-menu__item:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.profile-menu__separator {
+  height: 1px;
+  margin: 4px 8px;
+  background: #F0F1F5;
+}
+
+/* mirror the "exit" arrow so it points out towards the line end */
+html[dir='rtl'] .account-icon--dir {
+  transform: scaleX(-1);
+}

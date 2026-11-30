@@ -1,0 +1,311 @@
+{
+  "_readme": "DRAFT pending factual and legal review. To finalize: edit placeholders.<key>.text and set pendingReview to false. Use [[key]] inside any text to insert a placeholder. An empty text with pendingReview false inserts nothing.",
+  "meta": {
+    "title": "Privacy Policy",
+    "intro": "This policy explains how TAMMEM handles your personal data: what we may collect, why, how we protect it, and your rights over it.",
+    "draft": true,
+    "lastUpdated": {
+      "text": "set on approval",
+      "pendingReview": true
+    }
+  },
+  "placeholders": {
+    "operatorName": {
+      "text": "name and legal status of the operator",
+      "pendingReview": true
+    },
+    "officialAddress": {
+      "text": "official address",
+      "pendingReview": true
+    },
+    "privacyContact": {
+      "text": "approved privacy contact channel",
+      "pendingReview": true
+    },
+    "technicalData": {
+      "text": "types of technical logs and cookies actually used",
+      "pendingReview": true
+    },
+    "analyticsUse": {
+      "text": "confirm whether data is used for analytics and improvement",
+      "pendingReview": true
+    },
+    "technicalLogs": {
+      "text": "and technical logs, if any",
+      "pendingReview": true
+    },
+    "legalBasisReview": {
+      "text": "legal review: confirm the legal basis for each processing purpose",
+      "pendingReview": true
+    },
+    "securityMeasures": {
+      "text": "description of the security measures actually in place",
+      "pendingReview": true
+    },
+    "hostingLocation": {
+      "text": "hosting location, and whether any data is transferred outside Saudi Arabia",
+      "pendingReview": true
+    },
+    "retentionPeriods": {
+      "text": "retention period for each data category",
+      "pendingReview": true
+    },
+    "noSaleConfirmation": {
+      "text": "confirm",
+      "pendingReview": true
+    },
+    "serviceProviders": {
+      "text": "list of actual service providers",
+      "pendingReview": true
+    },
+    "requestChannel": {
+      "text": "request channel and response time",
+      "pendingReview": true
+    },
+    "deletionScope": {
+      "text": "what is deleted, what is kept, and how long the request takes",
+      "pendingReview": true
+    },
+    "changeNotice": {
+      "text": "notification method",
+      "pendingReview": true
+    }
+  },
+  "sections": [
+    {
+      "id": "intro",
+      "title": "Introduction and scope",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "This policy applies to the TAMMEM website and its related services, for both visitors and registered users."
+        },
+        {
+          "type": "paragraph",
+          "text": "TAMMEM is an independent guidance platform that helps entrepreneurs understand the requirements for establishing a business in Saudi Arabia. It is not a government authority."
+        },
+        {
+          "type": "paragraph",
+          "text": "The platform is still in development, and some features described here are planned but not yet active. Each section explains what applies now and what will apply once a feature becomes available."
+        }
+      ]
+    },
+    {
+      "id": "operator",
+      "title": "Who operates the platform",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "TAMMEM, and the personal data processed through it, is operated and controlled by: [[operatorName]]."
+        },
+        {
+          "type": "paragraph",
+          "text": "Address: [[officialAddress]]. Privacy contact: [[privacyContact]]."
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "title": "Personal data we may process",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Depending on the features you use, we may process the following categories:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Account data: full name, email address, mobile number, and password for sign-in verification.",
+            "Business information: such as the business name, type, city and operating model.",
+            "Your questionnaire answers about your business.",
+            "Personalized pathway data: the steps suggested for your business, their status and your progress.",
+            "Usage preferences: such as the interface language saved in your browser, and your notification preference once available.",
+            "Technical data that may be recorded when you use the platform: [[technicalData]]."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "TAMMEM does not ask for sensitive data. Please don’t include information in your answers that the questionnaire doesn’t need."
+        }
+      ]
+    },
+    {
+      "id": "purposes",
+      "title": "Why we process your data",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "To create and manage your account and verify your identity when you sign in, including mobile number verification.",
+            "To show questions relevant to your business and suggest a personalized establishment pathway.",
+            "To save your businesses and progress so you can return to them.",
+            "To send notifications about your business according to your preference, once this feature is available.",
+            "To respond to your requests and enquiries.",
+            "To protect the platform, prevent misuse and improve performance [[analyticsUse]]."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "We won’t use your data for a purpose incompatible with these without informing you, and only as the law allows."
+        }
+      ]
+    },
+    {
+      "id": "collection",
+      "title": "How we collect data",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Directly from you: when you create an account, answer the questionnaire or change your settings.",
+            "From your use of the platform: such as the status of steps in your pathway.",
+            "Automatically from your browser or device: such as your language preference [[technicalLogs]]."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "TAMMEM does not currently collect data about you from government platforms, and it cannot see the status of your applications there."
+        }
+      ]
+    },
+    {
+      "id": "legal-basis",
+      "title": "Legal basis for processing",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "We process your data under Saudi Arabia’s Personal Data Protection Law and its Implementing Regulations, relying, as applicable, on:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Your consent, such as when you create an account.",
+            "Performing an agreement you are a party to, such as your use of the platform under its terms.",
+            "Our legitimate interest in operating and protecting the platform, without harming your rights and without involving sensitive data.",
+            "Legal obligations that apply to us."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "[[legalBasisReview]]"
+        }
+      ]
+    },
+    {
+      "id": "storage",
+      "title": "Storage, security and retention",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "We take appropriate organizational and technical measures to protect your data against unauthorized access or use: [[securityMeasures]]."
+        },
+        {
+          "type": "paragraph",
+          "text": "Where data is stored: [[hostingLocation]]."
+        },
+        {
+          "type": "paragraph",
+          "text": "We keep data only as long as needed for the purposes above or as required by law, then destroy it or make it impossible to link to you: [[retentionPeriods]]."
+        },
+        {
+          "type": "paragraph",
+          "text": "No transfer of data over the internet can be guaranteed to be completely secure. If an incident affects your data, we will notify the competent authority and those affected as required by law."
+        }
+      ]
+    },
+    {
+      "id": "sharing",
+      "title": "Data sharing and third-party services",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "We do not sell your personal data [[noSaleConfirmation]]. We may share it only in these cases:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "With service providers that process data on our behalf, such as hosting or sending verification messages, under obligations that protect your data: [[serviceProviders]].",
+            "When required by law or requested by a competent authority.",
+            "With your consent."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "When you follow a link from TAMMEM to a government platform, TAMMEM does not currently send your data to it."
+        }
+      ]
+    },
+    {
+      "id": "rights",
+      "title": "Your rights and how to exercise them",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Under the Personal Data Protection Law, you have the right to:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Be informed of the legal basis and purpose for collecting your data.",
+            "Access your data and obtain a copy of it in a clear format.",
+            "Request that your data be corrected, updated or completed.",
+            "Request destruction of your data once it is no longer needed, within the limits the law allows.",
+            "Withdraw your consent at any time, without affecting processing carried out before the withdrawal."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "To make a request: [[requestChannel]]. We may need to verify your identity before acting on a request."
+        },
+        {
+          "type": "paragraph",
+          "text": "You also have the right to lodge a complaint with the authority that supervises personal data protection, which is currently the Saudi Data and Artificial Intelligence Authority (SDAIA)."
+        }
+      ]
+    },
+    {
+      "id": "deletion",
+      "title": "Account deletion and data requests",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Account Settings page includes an option to request account deletion. It is not active yet and will work once the platform is connected to its server."
+        },
+        {
+          "type": "paragraph",
+          "text": "When a deletion request is carried out, we destroy the data linked to your account or make it impossible to link to you, except where we must keep it by law: [[deletionScope]]."
+        }
+      ]
+    },
+    {
+      "id": "external",
+      "title": "External links and government portals",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "TAMMEM contains links to government platforms and other websites. When you visit them, their own privacy policies apply, and we do not control how they handle your data."
+        }
+      ]
+    },
+    {
+      "id": "changes",
+      "title": "Changes to this policy",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "We may update this policy when our services or legal requirements change. The last-updated date is shown at the top of the page, and we will tell you about significant changes via [[changeNotice]]."
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "Contact us",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "For any question about this policy or your data: [[privacyContact]]."
+        }
+      ]
+    }
+  ]
+}

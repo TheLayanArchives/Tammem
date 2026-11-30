@@ -25,6 +25,23 @@ from core.views import (
     business_missing_information,
     business_timeline,
 )
+from core.api_views import (
+    api_business_detail,
+    api_business_questionnaire,
+    api_businesses,
+    api_csrf,
+    api_login,
+    api_calendar_event_detail,
+    api_calendar_events,
+    api_license_detail,
+    api_logout,
+    api_session,
+    api_business_pathway,
+    api_pathway_step_update,
+    api_register,
+    api_phone_otp_resend,
+    api_phone_otp_verify,
+)
 from core.views import (
     business_email_reminder_preference,
     business_compliance_calendar,
@@ -37,6 +54,21 @@ from core.views import (
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('api/auth/csrf/', api_csrf, name='api-csrf'),
+    path('api/auth/session/', api_session, name='api-session'),
+    path('api/auth/login/', api_login, name='api-login'),
+    path('api/auth/logout/', api_logout, name='api-logout'),
+    path('api/auth/register/', api_register, name='api-register'),
+    path('api/auth/phone-otp/verify/', api_phone_otp_verify, name='api-phone-otp-verify'),
+    path('api/auth/phone-otp/resend/', api_phone_otp_resend, name='api-phone-otp-resend'),
+    path('api/businesses/', api_businesses, name='api-businesses'),
+    path('api/businesses/<int:business_id>/', api_business_detail, name='api-business-detail'),
+    path('api/businesses/<int:business_id>/questionnaire/', api_business_questionnaire, name='api-business-questionnaire'),
+    path('api/businesses/<int:business_id>/pathway/', api_business_pathway, name='api-business-pathway'),
+    path('api/businesses/<int:business_id>/pathway-steps/<int:step_id>/', api_pathway_step_update, name='api-pathway-step-update'),
+    path('api/licenses/<int:license_id>/', api_license_detail, name='api-license-detail'),
+    path('api/businesses/<int:business_id>/calendar-events/', api_calendar_events, name='api-calendar-events'),
+    path('api/businesses/<int:business_id>/calendar-events/<int:event_id>/', api_calendar_event_detail, name='api-calendar-event-detail'),
     path(
         'api/dashboard/reminders/',
         dashboard_due_reminders,

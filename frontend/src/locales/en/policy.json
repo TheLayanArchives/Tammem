@@ -1,0 +1,16 @@
+{
+  "breadcrumbAria": "Breadcrumb",
+  "crumbHome": "Home",
+  "lastUpdated": "Last updated:",
+  "draftBadge": "Draft for review",
+  "draftNote": "This is a draft under legal review, not a final binding version. Highlighted text marks information that must be confirmed before publication.",
+  "pendingAria": "Pending confirmation:",
+  "tocTitle": "On this page",
+  "tocToggle": "On this page ({{count}})",
+  "seeAlso": "See also: {{title}}",
+  "backToTop": "Back to top",
+  "titles": {
+    "privacy": "Privacy Policy",
+    "terms": "Terms & Conditions"
+  }
+}

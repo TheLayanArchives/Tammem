@@ -1,0 +1,80 @@
+
+.home {
+  padding-block: var(--space-4) var(--page-pad-bottom);
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+}
+
+.home__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.home__section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.home__section-title {
+  font-size: var(--fs-section);
+  font-weight: 800;
+}
+
+.home__section-sub {
+  font-size: var(--fs-body);
+  color: var(--color-text-2);
+}
+
+/* Desktop: featured card is a bit wider than the other two */
+.home__grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* Tablet: two columns, the featured card takes the whole first row */
+@media (max-width: 1080px) {
+  .home__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .home__grid .action-card--featured {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Mobile: one column */
+@media (max-width: 680px) {
+  .home__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.home__skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.home__skeleton-title {
+  width: 220px;
+  height: 28px;
+}
+
+.home__skeleton-card {
+  height: 96px;
+  border-radius: var(--radius-lg);
+}
+
+.home__error {
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: var(--status-warning-bg);
+  color: var(--status-warning-fg);
+  font-size: 15px;
+  font-weight: 700;
+}

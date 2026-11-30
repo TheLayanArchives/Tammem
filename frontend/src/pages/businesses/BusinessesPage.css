@@ -1,0 +1,282 @@
+
+/* My Businesses page (approved design: Page 04c) */
+
+.businesses-page {
+  min-height: 100%;
+  background: var(--color-bg);
+}
+
+/* ---------- compact header ---------- */
+.businesses-header {
+  background: linear-gradient(135deg, var(--color-hero-from) 0%, var(--color-hero-to) 100%);
+  color: #FFFFFF;
+}
+
+.businesses-header__inner {
+  padding-block: var(--space-3) 28px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.businesses-header__crumbs {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 14px;
+  color: #CFC8E4;
+}
+
+.businesses-header__crumbs a {
+  color: #CFC8E4;
+  text-decoration: none;
+}
+
+.businesses-header__crumbs a:hover {
+  color: #FFFFFF;
+}
+
+.businesses-header__crumbs [aria-current] {
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.businesses-header__sep {
+  display: inline-flex;
+}
+
+.businesses-header__title {
+  font-size: var(--fs-page-title);
+  line-height: 1.35;
+  font-weight: 800;
+}
+
+.businesses-header__subtitle {
+  max-width: 640px;
+  font-size: 16px;
+  line-height: 1.75;
+  color: #E4DEF7;
+}
+
+/* ---------- body + toolbar ---------- */
+.businesses-body {
+  padding-block: var(--space-3) var(--page-pad-bottom);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.businesses-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px var(--space-3);
+}
+
+.businesses-toolbar__heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.businesses-toolbar__heading h2 {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.businesses-toolbar__count {
+  padding: 2px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ---------- filters ---------- */
+.businesses-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px;
+  border-radius: var(--space-2);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.businesses-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: #3E3852;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.businesses-filter:hover:not(:disabled) {
+  background: #F6F3FB;
+}
+
+.businesses-filter.is-active,
+.businesses-filter.is-active:hover {
+  background: var(--color-primary);
+  color: #FFFFFF;
+}
+
+.businesses-filter:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.businesses-filter__count {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: #F1F2F6;
+  color: var(--color-text-2);
+  font-family: var(--font-en);
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.businesses-filter.is-active .businesses-filter__count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+}
+
+/* ---------- grid (2 columns on desktop, 1 below ~950px) ---------- */
+.businesses-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.businesses-skeleton {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.businesses-demo-note {
+  font-size: 13px;
+  color: var(--color-text-3);
+}
+
+/* ---------- states ---------- */
+.businesses-state {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 40px var(--space-4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.businesses-state--empty {
+  border: 1.5px dashed #D9D0EE;
+}
+
+.businesses-state--filtered {
+  padding-block: var(--space-5);
+  gap: 12px;
+}
+
+.businesses-state h3 {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.businesses-state p {
+  max-width: 440px;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--color-text-2);
+}
+
+.businesses-state__icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.businesses-state__icon--error {
+  background: var(--status-danger-bg);
+  color: var(--status-danger-fg);
+}
+
+.businesses-link {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-primary);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.businesses-link:hover {
+  background: var(--color-primary-soft);
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 680px) {
+  .businesses-filter {
+    min-height: var(--tap-min); /* touch target on phones */
+  }
+
+  .businesses-header__inner {
+    padding-block: 22px 26px;
+  }
+
+  .businesses-header__subtitle {
+    font-size: 16px;
+  }
+
+  .businesses-body {
+    padding-block: var(--space-3) var(--space-6);
+  }
+
+  .businesses-filters {
+    width: 100%;
+  }
+
+  .businesses-filter {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .businesses-state {
+    padding: var(--space-5) 20px;
+  }
+}

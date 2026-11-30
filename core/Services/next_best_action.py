@@ -365,11 +365,19 @@ def _regulatory_candidates(*, actor, business, today, language):
         )
         clarification = status == "NEEDS_CLARIFICATION"
         if language == "ar":
-            title = "تحقق مما إذا كان التحديث التنظيمي ينطبق" if clarification else "راجع التحديث التنظيمي المنشور"
+            title = (
+                "تحقق مما إذا كان التحديث التنظيمي ينطبق"
+                if clarification
+                else update.get("title") or "راجع التحديث التنظيمي المنشور"
+            )
             description = update.get("summary") or update.get("title") or ""
             explanation = "تحتاج معلومات المنشأة إلى توضيح لتحديد مدى الانطباق." if clarification else "هذا تحديث تنظيمي منشور تطابق مع معلومات المنشأة؛ مراجعته إرشادية ولا تثبت وجود مخالفة."
         else:
-            title = "Clarify whether this regulatory update applies" if clarification else "Review this published regulatory update"
+            title = (
+                "Clarify whether this regulatory update applies"
+                if clarification
+                else update.get("title") or "Review this published regulatory update"
+            )
             description = update.get("summary") or update.get("title") or ""
             explanation = "Business information needs clarification to determine applicability." if clarification else "This published update matches the business information. Reviewing it is informational and does not establish noncompliance."
         radar_explanations = update.get("explanations") or []

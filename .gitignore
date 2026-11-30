@@ -10,10 +10,15 @@ env/
 # Environment variables / secrets
 .env
 .env.*
+!.env.example
+.private_document_key
 
 # Local databases
 db.sqlite3
 *.sqlite3
+*.dump
+*.bak
+*.backup
 
 # Django generated files
 *.log

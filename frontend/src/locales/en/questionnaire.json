@@ -1,0 +1,95 @@
+{
+  "hero": {
+    "breadcrumbAria": "Breadcrumb",
+    "crumbJourney": "My journey",
+    "crumbCurrent": "Build your setup pathway",
+    "title": "Tell us about your business",
+    "lead": "Answer a few short questions about your business. Each answer helps Tammem identify the government services you need, their order and their requirements, so we can build a setup pathway just for you.",
+    "chipTime": "About 5 minutes",
+    "chipAdaptive": "Questions adapt to your answers",
+    "chipSaved": "Answers are saved as you move between sections",
+    "ringAria": "{{percent}}% complete",
+    "answered": "{{answered}} of {{total}} answered",
+    "countNote": "The number of questions may change with your answers",
+    "loading": "Loading"
+  },
+  "newBusiness": {
+    "title": "Start a business profile",
+    "description": "Give this business a name to save your answers and build its pathway.",
+    "nameLabel": "Business name",
+    "namePlaceholder": "For example, Bean & Bloom Coffee",
+    "create": "Continue",
+    "creating": "Creating",
+    "error": "Couldn't create the business. Please try again."
+  },
+  "stepper": {
+    "aria": "Questionnaire sections",
+    "current": "Current section",
+    "done": "Completed"
+  },
+  "summary": {
+    "title": "Your business so far",
+    "entity": "Entity",
+    "activity": "Activity",
+    "city": "City",
+    "hiring": "Hiring"
+  },
+  "info": {
+    "title": "Why do we ask these questions?",
+    "text": "Each answer decides which government services apply to you. You won't see questions that don't concern your business, and you can change your answers at any time."
+  },
+  "section": {
+    "kicker": "Section {{current}} of {{total}}"
+  },
+  "form": {
+    "choosePlaceholder": "Choose from the list",
+    "followUp": "Follow-up question based on your answer",
+    "required": "Required",
+    "optional": "Optional",
+    "catalogIncompleteNotice": "Some question choices are not configured yet ({{codes}}). Those required fields cannot be completed until the catalogs are added."
+  },
+  "errors": {
+    "chooseOne": "Choose an answer to continue",
+    "chooseAtLeastOne": "Choose at least one option",
+    "required": "This field is required",
+    "numberMin": "Enter a whole number of at least {{min}}",
+    "tooLong": "Maximum {{max}} characters",
+    "invalidDate": "Enter a valid date",
+    "summary_one": "Please answer 1 required question",
+    "summary_other": "Please answer {{count}} required questions"
+  },
+  "review": {
+    "title": "Review your answers",
+    "subtitle": "Check before creating the pathway",
+    "description": "Review your answers before we build your setup pathway. You can edit any section.",
+    "edit": "Edit",
+    "notAnswered": "Not answered (optional)",
+    "note": "You can change your answers later, and your pathway will be rebuilt from the new answers."
+  },
+  "states": {
+    "loading": "Loading the questions",
+    "errorTitle": "Couldn't load the questions",
+    "errorText": "Something went wrong while connecting to the server. Your previous answers are safe.",
+    "retry": "Try again",
+    "restored": "We restored your saved answers. Continue where you left off.",
+    "emptyTitle": "No extra questions for your business here",
+    "emptyText": "Based on your earlier answers, this section needs no more information. Continue to the next step."
+  },
+  "submit": {
+    "notConnectedTitle": "Pathway creation isn't connected to the server yet",
+    "notConnectedText": "Your answers were not sent and no pathway was created. Once the server is connected, Tammem will evaluate your answers and build your real pathway. For now you can preview a sample pathway with illustrative data.",
+    "viewSample": "Preview a sample pathway",
+    "backToReview": "Back to review",
+    "error": "Couldn't send your answers. Please try again shortly."
+  },
+  "footer": {
+    "next": "Next",
+    "submit": "Create my plan",
+    "submitting": "Sending",
+    "previous": "Previous",
+    "lastStep": "Last step",
+    "questionCount_zero": "No questions in this section",
+    "questionCount_one": "1 question in this section",
+    "questionCount_other": "{{count}} questions in this section"
+  }
+}

@@ -12,7 +12,9 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 
 from pathlib import Path
 from dotenv import load_dotenv
+import secrets
 import os
+from django.core.exceptions import ImproperlyConfigured
 
 load_dotenv()
 
@@ -24,12 +26,94 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-ixeat91l)qovvr822#w9*%p2rhc*oes&b!p=c1^p=vguz81ah('
+
+def env_bool(name, default=False):
+    value = os.getenv(name)
+    if value is None:
+        return default
+    return value.strip().lower() in {"1", "true", "yes", "on"}
+
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = env_bool("DJANGO_DEBUG", False)
 
-ALLOWED_HOSTS = []
+# Production must use a private key supplied by the deployment environment.
+# The development fallback is ephemeral and never suitable for deployment.
+SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
+if not SECRET_KEY:
+    if not DEBUG:
+        raise ImproperlyConfigured("Set DJANGO_SECRET_KEY before starting Django with DEBUG=False.")
+    SECRET_KEY = secrets.token_urlsafe(50)
+
+# The console OTP backend is for local development only. Configure a real SMS
+# provider before enabling phone verification in any deployed environment.
+PHONE_OTP_BACKEND = os.getenv(
+    "PHONE_OTP_BACKEND",
+    "console" if DEBUG else "disabled",
+).strip().lower()
+PHONE_OTP_TTL_SECONDS = 600
+PHONE_OTP_RESEND_SECONDS = 45
+OTP_REGISTER_IP_LIMIT = int(os.getenv("OTP_REGISTER_IP_LIMIT", "5"))
+OTP_REGISTER_IP_WINDOW_SECONDS = int(
+    os.getenv("OTP_REGISTER_IP_WINDOW_SECONDS", "3600")
+)
+OTP_RESEND_IP_LIMIT = int(os.getenv("OTP_RESEND_IP_LIMIT", "10"))
+OTP_RESEND_IP_WINDOW_SECONDS = int(
+    os.getenv("OTP_RESEND_IP_WINDOW_SECONDS", "3600")
+)
+OTP_TRUSTED_PROXY_COUNT = int(os.getenv("OTP_TRUSTED_PROXY_COUNT", "0"))
+if min(
+    OTP_REGISTER_IP_LIMIT,
+    OTP_REGISTER_IP_WINDOW_SECONDS,
+    OTP_RESEND_IP_LIMIT,
+    OTP_RESEND_IP_WINDOW_SECONDS,
+) < 1 or OTP_TRUSTED_PROXY_COUNT < 0:
+    raise ImproperlyConfigured("OTP rate limits must be positive and proxy count cannot be negative.")
+AWS_REGION = os.getenv("AWS_REGION", os.getenv("AWS_DEFAULT_REGION", "")).strip()
+AWS_SNS_SENDER_ID = os.getenv("AWS_SNS_SENDER_ID", "").strip()
+
+if not DEBUG:
+    if PHONE_OTP_BACKEND != "aws_sns":
+        raise ImproperlyConfigured("Set PHONE_OTP_BACKEND=aws_sns for production phone verification.")
+    if not AWS_REGION or not AWS_SNS_SENDER_ID:
+        raise ImproperlyConfigured(
+            "Set AWS_REGION and a registered AWS_SNS_SENDER_ID before enabling production signup."
+        )
+
+default_hosts = "localhost,127.0.0.1,testserver" if DEBUG else ""
+allowed_hosts_value = os.getenv("DJANGO_ALLOWED_HOSTS", default_hosts)
+if not DEBUG and not allowed_hosts_value.strip():
+    raise ImproperlyConfigured("Set DJANGO_ALLOWED_HOSTS to the deployed host names.")
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in allowed_hosts_value.split(",")
+    if host.strip()
+]
+
+# Local React development server origins. Override in production.
+default_csrf_origins = (
+    "http://localhost:5173,http://127.0.0.1:5173" if DEBUG else ""
+)
+csrf_origins_value = os.getenv("CSRF_TRUSTED_ORIGINS", default_csrf_origins)
+if not DEBUG and not csrf_origins_value.strip():
+    raise ImproperlyConfigured("Set CSRF_TRUSTED_ORIGINS to the deployed HTTPS frontend origin(s).")
+CSRF_TRUSTED_ORIGINS = [
+    origin.strip()
+    for origin in csrf_origins_value.split(",")
+    if origin.strip()
+]
+
+SECURE_SSL_REDIRECT = env_bool("DJANGO_SECURE_SSL_REDIRECT", not DEBUG)
+SECURE_HSTS_SECONDS = int(os.getenv("DJANGO_SECURE_HSTS_SECONDS", "0" if DEBUG else "3600"))
+SECURE_HSTS_INCLUDE_SUBDOMAINS = env_bool("DJANGO_SECURE_HSTS_INCLUDE_SUBDOMAINS", False)
+SECURE_HSTS_PRELOAD = env_bool("DJANGO_SECURE_HSTS_PRELOAD", False)
+SESSION_COOKIE_SECURE = env_bool("DJANGO_SESSION_COOKIE_SECURE", not DEBUG)
+CSRF_COOKIE_SECURE = env_bool("DJANGO_CSRF_COOKIE_SECURE", not DEBUG)
+SECURE_CONTENT_TYPE_NOSNIFF = True
+SECURE_REFERRER_POLICY = "same-origin"
+if env_bool("DJANGO_TRUST_X_FORWARDED_PROTO", False):
+    # Enable only if a trusted reverse proxy overwrites this request header.
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 
 # Application definition
@@ -99,6 +183,7 @@ AUTH_PASSWORD_VALIDATORS = [
     },
     {
         'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
+        'OPTIONS': {'min_length': 12},
     },
     {
         'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
@@ -106,6 +191,16 @@ AUTH_PASSWORD_VALIDATORS = [
     {
         'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
     },
+]
+
+# New passwords use Argon2id. Keep Django's prior hashers available so existing
+# password hashes remain verifiable and can be upgraded after a successful login.
+PASSWORD_HASHERS = [
+    "django.contrib.auth.hashers.Argon2PasswordHasher",
+    "django.contrib.auth.hashers.PBKDF2PasswordHasher",
+    "django.contrib.auth.hashers.PBKDF2SHA1PasswordHasher",
+    "django.contrib.auth.hashers.BCryptSHA256PasswordHasher",
+    "django.contrib.auth.hashers.ScryptPasswordHasher",
 ]
 
 
@@ -148,15 +243,74 @@ STATIC_URL = 'static/'
 PRIVATE_DOCUMENT_ROOT = BASE_DIR / "private_documents"
 PRIVATE_DOCUMENT_MAX_SIZE = 10 * 1024 * 1024
 
+# Keep this key separate from SECRET_KEY and the database. Local development
+# gets a stable ignored key file; deployments must inject it from a secret store.
+PRIVATE_DOCUMENT_ENCRYPTION_KEY = os.getenv("PRIVATE_DOCUMENT_ENCRYPTION_KEY", "").strip()
+if not PRIVATE_DOCUMENT_ENCRYPTION_KEY and DEBUG:
+    local_vault_key_path = BASE_DIR / ".private_document_key"
+    if local_vault_key_path.exists():
+        PRIVATE_DOCUMENT_ENCRYPTION_KEY = local_vault_key_path.read_text(encoding="ascii").strip()
+    else:
+        PRIVATE_DOCUMENT_ENCRYPTION_KEY = secrets.token_hex(32)
+        local_vault_key_path.write_text(PRIVATE_DOCUMENT_ENCRYPTION_KEY, encoding="ascii")
+        try:
+            os.chmod(local_vault_key_path, 0o600)
+        except OSError:
+            pass
+if not PRIVATE_DOCUMENT_ENCRYPTION_KEY and not DEBUG:
+    raise ImproperlyConfigured(
+        "Set PRIVATE_DOCUMENT_ENCRYPTION_KEY to a secret 32-byte hex key before serving the document vault."
+    )
+try:
+    if len(bytes.fromhex(PRIVATE_DOCUMENT_ENCRYPTION_KEY)) != 32:
+        raise ValueError("Expected 32 bytes.")
+except ValueError as exc:
+    raise ImproperlyConfigured(
+        "PRIVATE_DOCUMENT_ENCRYPTION_KEY must be exactly 64 hexadecimal characters."
+    ) from exc
 
-# Development email backend: print messages in the terminal, do not send them.
-MAILERS = {
-    "default": {
-        "BACKEND": "django.core.mail.backends.console.EmailBackend",
-    },
-}
+
+# Django 6.1's MAILERS setting is used instead of the deprecated EMAIL_* settings.
+# Development prints to the terminal; production uses SMTP (including AWS SES SMTP).
+MAILER_BACKEND = os.getenv(
+    "MAILER_BACKEND",
+    "django.core.mail.backends.console.EmailBackend"
+    if DEBUG else "django.core.mail.backends.smtp.EmailBackend",
+)
+SMTP_OPTIONS = {}
+SMTP_HOST = os.getenv("SMTP_HOST", "")
+SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))
+SMTP_USERNAME = os.getenv("SMTP_USERNAME", "")
+SMTP_PASSWORD = os.getenv("SMTP_PASSWORD", "")
+SMTP_USE_TLS = env_bool("SMTP_USE_TLS", not DEBUG)
+SMTP_USE_SSL = env_bool("SMTP_USE_SSL", False)
+if MAILER_BACKEND == "django.core.mail.backends.smtp.EmailBackend":
+    SMTP_OPTIONS = {
+        "host": SMTP_HOST,
+        "port": SMTP_PORT,
+        "username": SMTP_USERNAME,
+        "password": SMTP_PASSWORD,
+        "use_tls": SMTP_USE_TLS,
+        "use_ssl": SMTP_USE_SSL,
+        "timeout": 10,
+    }
 DEFAULT_FROM_EMAIL = os.getenv(
     "DEFAULT_FROM_EMAIL",
-    "TAMMEM reminders <reminders@localhost>",
+    "TAMMEM reminders <reminders@localhost>" if DEBUG else "",
 )
+MAILERS = {
+    "default": {
+        "BACKEND": MAILER_BACKEND,
+        "OPTIONS": SMTP_OPTIONS,
+    },
+}
+if not DEBUG:
+    if MAILER_BACKEND != "django.core.mail.backends.smtp.EmailBackend":
+        raise ImproperlyConfigured("Production email must use the SMTP backend.")
+    if not SMTP_HOST or not SMTP_USERNAME or not SMTP_PASSWORD or not DEFAULT_FROM_EMAIL:
+        raise ImproperlyConfigured(
+            "Configure SMTP_HOST, SMTP_USERNAME, SMTP_PASSWORD, and DEFAULT_FROM_EMAIL for production."
+        )
+    if SMTP_USE_TLS and SMTP_USE_SSL:
+        raise ImproperlyConfigured("Choose either SMTP_USE_TLS or SMTP_USE_SSL, not both.")
 EMAIL_VERIFICATION_TOKEN_MAX_AGE = 60 * 60

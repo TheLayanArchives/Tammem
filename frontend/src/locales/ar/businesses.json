@@ -1,0 +1,76 @@
+{
+  "header": {
+    "breadcrumbAria": "مسار التنقل",
+    "crumbHome": "الرئيسية",
+    "title": "أعمالي",
+    "subtitle": "استعرض أنشطتك التجارية وتابع حالة كل نشاط من مكان واحد."
+  },
+  "list": {
+    "title": "أنشطتي التجارية",
+    "count_zero": "لا توجد أنشطة",
+    "count_one": "نشاط واحد",
+    "count_two": "نشاطان",
+    "count_few": "{{count}} أنشطة",
+    "count_many": "{{count}} نشاطًا",
+    "count_other": "{{count}} نشاط",
+    "demoNote": "بيانات توضيحية للعرض، وليست من حسابك الفعلي."
+  },
+  "filters": {
+    "aria": "تصفية الأنشطة",
+    "all": "الكل",
+    "draft": "مسودة",
+    "in_progress": "قيد التأسيس",
+    "established": "نشاط قائم"
+  },
+  "status": {
+    "draft": "مسودة",
+    "in_progress": "قيد التأسيس",
+    "established": "نشاط قائم"
+  },
+  "progress": {
+    "draft": "أجبت على {{done}} من {{total}} سؤالًا",
+    "in_progress": "{{done}} من {{total}} خطوة إلزامية مكتملة"
+  },
+  "card": {
+    "establishedNote": "اكتمل التأسيس، وتتابع تراخيصك وتجديداتها من لوحة التحكم.",
+    "last": {
+      "active_zero": "آخر نشاط: اليوم",
+      "active_one": "آخر نشاط: منذ يوم واحد",
+      "active_two": "آخر نشاط: منذ يومين",
+      "active_few": "آخر نشاط: منذ {{count}} أيام",
+      "active_many": "آخر نشاط: منذ {{count}} يومًا",
+      "active_other": "آخر نشاط: منذ {{count}} يوم",
+      "visited_zero": "آخر زيارة: اليوم",
+      "visited_one": "آخر زيارة: منذ يوم واحد",
+      "visited_two": "آخر زيارة: منذ يومين",
+      "visited_few": "آخر زيارة: منذ {{count}} أيام",
+      "visited_many": "آخر زيارة: منذ {{count}} يومًا",
+      "visited_other": "آخر زيارة: منذ {{count}} يوم",
+      "edited_zero": "آخر تعديل: اليوم",
+      "edited_one": "آخر تعديل: منذ يوم واحد",
+      "edited_two": "آخر تعديل: منذ يومين",
+      "edited_few": "آخر تعديل: منذ {{count}} أيام",
+      "edited_many": "آخر تعديل: منذ {{count}} يومًا",
+      "edited_other": "آخر تعديل: منذ {{count}} يوم"
+    }
+  },
+  "action": {
+    "draft": "استكمال الأسئلة",
+    "in_progress": "متابعة التأسيس",
+    "established": "عرض لوحة التحكم",
+    "draftAria": "استكمال أسئلة {{name}}",
+    "in_progressAria": "متابعة تأسيس {{name}}",
+    "establishedAria": "عرض لوحة تحكم {{name}}"
+  },
+  "states": {
+    "loading": "جارٍ تحميل أنشطتك",
+    "errorTitle": "تعذّر تحميل أنشطتك",
+    "errorText": "حدث خطأ أثناء الاتصال بالخادم. أنشطتك محفوظة، حاول مرة أخرى بعد قليل.",
+    "retry": "إعادة المحاولة",
+    "emptyTitle": "لا توجد أنشطة في حسابك بعد",
+    "emptyText": "عندما تبدأ تأسيس نشاط جديد من الصفحة الرئيسية، سيظهر هنا لتتابعه في أي وقت.",
+    "backHome": "العودة إلى الرئيسية",
+    "filterEmpty": "لا توجد أنشطة بهذه الحالة حاليًا.",
+    "showAll": "عرض كل الأنشطة"
+  }
+}

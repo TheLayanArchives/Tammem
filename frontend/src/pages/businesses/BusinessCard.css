@@ -1,0 +1,122 @@
+
+/* Business card (approved My Businesses design — no category icons) */
+
+.business-card {
+  /* the thin top line tells the statuses apart */
+  --card-accent: #CBD0DB;
+
+  min-width: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--card-accent);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  box-shadow: 0 12px 30px -26px rgba(43, 27, 92, 0.45);
+  transition: box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.business-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 44px -30px rgba(43, 27, 92, 0.55);
+}
+
+.business-card--in_progress { --card-accent: var(--color-secondary); }
+.business-card--established { --card-accent: var(--color-accent); }
+
+.business-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px var(--space-2);
+}
+
+.business-card__titles {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.business-card__name {
+  font-size: 19px;
+  line-height: 1.45;
+  font-weight: 800;
+  overflow-wrap: anywhere; /* long names never push the badge out */
+}
+
+.business-card__meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px var(--space-1);
+  font-size: 14px;
+  color: var(--color-text-3);
+}
+
+.business-card__city {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.business-card__badge {
+  flex: 0 0 auto;
+  margin-top: 3px;
+}
+
+.business-card__note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: #F6FCFB;
+  color: #0B5E57;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.business-card__note svg {
+  flex: 0 0 auto;
+}
+
+.business-card__footer {
+  margin-top: auto; /* keeps actions aligned across cards of different heights */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid #F0F1F5;
+}
+
+.business-card__last {
+  font-size: 13px;
+  color: var(--color-text-3);
+}
+
+.business-card__cta {
+  height: 46px;
+  padding: 0 18px;
+  font-size: 15px;
+}
+
+@media (max-width: 520px) {
+  .business-card {
+    padding: 20px 18px;
+  }
+
+  .business-card__name {
+    font-size: 19px;
+  }
+
+  .business-card__cta {
+    flex: 1 1 100%; /* full-width, comfortable touch target */
+  }
+}

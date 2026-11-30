@@ -1,0 +1,118 @@
+{
+  "header": {
+    "title": "Frequently Asked Questions",
+    "subtitle": "Find answers to common questions about TAMMEM and your business establishment journey."
+  },
+  "search": {
+    "label": "Search the FAQ",
+    "placeholder": "Search for a question...",
+    "clear": "Clear search"
+  },
+  "categories": {
+    "aria": "Question categories",
+    "all": "All",
+    "general": "General",
+    "account": "Account",
+    "establishment": "Business Establishment",
+    "pathway": "Questionnaire & Personalized Pathway",
+    "management": "Business Management"
+  },
+  "status": {
+    "all_zero": "No questions",
+    "all_one": "Showing 1 question",
+    "all_other": "Showing {{count}} questions",
+    "category_zero": "No questions in “{{category}}”",
+    "category_one": "1 question in “{{category}}”",
+    "category_other": "{{count}} questions in “{{category}}”",
+    "search_zero": "No results for “{{query}}”",
+    "search_one": "1 result for “{{query}}”",
+    "search_other": "{{count}} results for “{{query}}”",
+    "searchCategory_zero": "No results for “{{query}}” in “{{category}}”",
+    "searchCategory_one": "1 result for “{{query}}” in “{{category}}”",
+    "searchCategory_other": "{{count}} results for “{{query}}” in “{{category}}”"
+  },
+  "empty": {
+    "title": "No matching questions",
+    "textAll": "No questions contain “{{query}}”. Try another word or a shorter phrase.",
+    "textCategory": "No questions in “{{category}}” contain “{{query}}”. Try searching all categories.",
+    "clear": "Clear search",
+    "allCategories": "Search all categories"
+  },
+  "links": {
+    "settings": "Account Settings",
+    "guide": "Business Setup Guide",
+    "questionnaire": "Start the questionnaire",
+    "businesses": "My Businesses"
+  },
+  "help": {
+    "title": "Didn’t find your answer?",
+    "text": "Explore our Business Setup Guide to learn more about the establishment process.",
+    "cta": "Explore the Business Setup Guide"
+  },
+  "questions": {
+    "what-is-tammem": {
+      "q": "What is TAMMEM?",
+      "a": "TAMMEM is a guidance platform that helps you understand which government services your business may need when establishing it in Saudi Arabia. You answer a few short questions about your business, and TAMMEM suggests an ordered pathway of services that may apply to you, explaining what each step needs and which official platform it is completed on."
+    },
+    "is-official": {
+      "q": "Is TAMMEM an official Saudi government platform?",
+      "a": "No. TAMMEM is an independent guidance platform, not a government authority, and it does not represent any official body. Its information is for guidance; the final reference for any requirement is the relevant authority and its official platform."
+    },
+    "issues-licenses": {
+      "q": "Does TAMMEM issue commercial registrations or licenses?",
+      "a": "No. TAMMEM does not issue commercial registrations, licenses or permits, and it does not submit applications on your behalf. Registrations and licenses are completed on the official platforms of the relevant authorities; TAMMEM points you to them, and the actual status of your application appears on those platforms."
+    },
+    "need-account": {
+      "q": "Do I need an account to use TAMMEM?",
+      "a": "You can read general information, such as this page, without an account. Answering the questionnaire, saving your businesses and pathways, and tracking your progress require an account and signing in."
+    },
+    "update-account": {
+      "q": "Can I update my account information?",
+      "a": "The Account Settings page is where you will edit your name and email address and change your password. Saving these changes to your account isn’t active yet; it will become available once the platform is fully connected to its server, and the page tells you this when you try to save."
+    },
+    "change-mobile": {
+      "q": "Can I change my mobile number?",
+      "a": "Changing your mobile number will be done from the Personal Information section in Account Settings, and it isn’t available yet. When mobile number changes become available, you will need to verify your new number using a one-time code (OTP) before the change is saved."
+    },
+    "where-to-start": {
+      "q": "Where should I start when establishing my business?",
+      "a": "Start by shaping your business: its type, how it will operate, its location, and whether you will need employees. The Business Setup Guide explains the general stages, and when you are ready, answer the questionnaire so TAMMEM can suggest a pathway that fits your business."
+    },
+    "same-licenses": {
+      "q": "Do all businesses require the same licenses?",
+      "a": "No. Requirements vary with the type and nature of the activity, its location, whether it has premises or employees, and the regulations that apply to it. So your pathway may differ from another business’s, even if they look similar."
+    },
+    "where-procedures": {
+      "q": "Where can I complete the required government procedures?",
+      "a": "They are completed on the official platforms of the relevant authorities, such as the Saudi Business Center or Balady, depending on the service. In each step of your pathway, TAMMEM shows the relevant authority and directs you to its platform."
+    },
+    "why-questions": {
+      "q": "Why does TAMMEM ask questions about my business?",
+      "a": "Because your answers determine which services may apply to you. Each answer can change the next questions, so you only see what relates to your business."
+    },
+    "how-pathway": {
+      "q": "How is my personalized pathway generated?",
+      "a": "TAMMEM matches your questionnaire answers against the service rules configured on the platform to identify likely services for your business, and orders them by how they depend on each other: a step that needs another step done first appears after it. The pathway is for guidance; it is not an exhaustive legal list and may not always reflect the latest regulatory updates, so confirm the final requirements with the relevant authority."
+    },
+    "parallel-steps": {
+      "q": "Can multiple establishment steps be available at the same time?",
+      "a": "Yes. If steps don’t depend on each other, several may be available at once, and you can start with any of them."
+    },
+    "info-changes": {
+      "q": "What happens if my business information changes?",
+      "a": "You can edit your questionnaire answers, and the steps that apply to your business are worked out again from the new answers. New steps may appear, or some steps may no longer apply to your business."
+    },
+    "multiple-businesses": {
+      "q": "Can I manage more than one business?",
+      "a": "Yes. All your businesses appear on the My Businesses page, and each one has its own pathway and status."
+    },
+    "track-progress": {
+      "q": "Can I track my establishment progress?",
+      "a": "Yes. Each business’s pathway shows which steps are available, which are waiting on other steps, and how far along you are with the mandatory steps. The official status of your applications remains on the relevant authorities’ platforms."
+    },
+    "renewal-reminders": {
+      "q": "Will TAMMEM remind me about license renewals?",
+      "a": "Renewal reminders are a planned feature and are not active yet, and neither is monitoring of regulatory changes. Once available, you will be able to receive renewal alerts and control them from Account Settings. Until then, keep track of your license expiry dates on the official platforms."
+    }
+  }
+}

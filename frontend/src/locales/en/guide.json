@@ -1,0 +1,110 @@
+{
+  "header": {
+    "breadcrumbAria": "Breadcrumb",
+    "crumbHome": "Home",
+    "title": "Business Setup Guide",
+    "badge": "General guide",
+    "subtitle": "Explore the essential stages of establishing a business in Saudi Arabia.",
+    "intro": "This guide gives a simple overview of what you may need to know before and during establishing your business. The stages are ordered only to make them easier to follow — not all of them may apply to you, or in this order."
+  },
+  "stages": {
+    "title": "Establishment stages",
+    "hint": "Select a stage to see its details.",
+    "expandAll": "Show all details",
+    "collapseAll": "Hide all details",
+    "kicker": "Stage {{number}}",
+    "considerTitle": "What to consider",
+    "platformsTitle": "Related official platforms",
+    "platformAria": "{{name}} (opens in a new tab)",
+    "idea": {
+      "title": "Preparing your business idea",
+      "summary": "Shape your business before starting any official procedure.",
+      "points": [
+        "Define your business activity precisely — the activity type affects later licenses and requirements.",
+        "Decide how you will operate: a physical shop or premises, an online store, or another model.",
+        "Choose the city and location, and whether you will need premises.",
+        "Estimate whether you will need employees or other operational requirements."
+      ],
+      "note": "This stage is about planning and has no government procedure on its own. Being clear here makes the questionnaire easier to answer later."
+    },
+    "registration": {
+      "title": "Business registration",
+      "summary": "Learn about the commercial registration and who handles it.",
+      "points": [
+        "The commercial registration (CR) is the core registration for many commercial activities in Saudi Arabia.",
+        "Registration is done online through official platforms such as the Saudi Business Center and the Ministry of Commerce.",
+        "The legal form you choose (such as a sole proprietorship or a type of company) affects the registration steps.",
+        "Requirements may differ depending on the activity type and the applicant."
+      ],
+      "note": "Registration steps and requirements differ from case to case, so check the official platform before applying."
+    },
+    "licenses": {
+      "title": "Licenses and permits",
+      "summary": "Understand general requirements versus approvals specific to your activity.",
+      "points": [
+        "The municipal commercial license is issued through Balady for activities that need one, and is usually tied to the business location.",
+        "Conditions vary by activity, premises type and size.",
+        "Some activities need additional approvals from the relevant authorities, depending on their nature.",
+        "Distinguish general establishment requirements from approvals specific to one activity."
+      ],
+      "note": "Not every activity needs the same licenses. What applies to you depends on your activity and its location."
+    },
+    "operations": {
+      "title": "Operational requirements",
+      "summary": "Get to know platforms you may need when operating or hiring.",
+      "points": [
+        "Qiwa: offers services for establishments related to the labor market and employees, such as managing employment contracts.",
+        "GOSI: registering the establishment and its workers where social insurance regulations apply.",
+        "ZATCA: zakat and tax registration depending on your establishment, such as VAT when its conditions apply.",
+        "Not all of these apply to every business — they depend on the establishment’s size and activity."
+      ],
+      "note": "These requirements depend on your business profile and the regulations that apply to it, and some may not apply to you."
+    },
+    "after": {
+      "title": "After establishment",
+      "summary": "Keep your business information and licenses valid.",
+      "points": [
+        "Update your establishment and license information whenever your activity or location changes.",
+        "Track license and registration expiry dates and renew them on time.",
+        "Understand ongoing obligations that may apply to your business, such as tax returns.",
+        "Refer to the official platforms when regulations or requirements change."
+      ],
+      "note": "Ongoing obligations and their timing differ by establishment; the relevant official authority is the reference."
+    }
+  },
+  "platforms": {
+    "sbc": "Saudi Business Center",
+    "mc": "Ministry of Commerce",
+    "balady": "Balady",
+    "qiwa": "Qiwa",
+    "gosi": "GOSI",
+    "zatca": "ZATCA"
+  },
+  "compare": {
+    "title": "General guide or personalized pathway?",
+    "text": "The guide gives you the big picture; the personalized pathway identifies what applies to your business.",
+    "general": {
+      "name": "General guide",
+      "youAreHere": "You are here",
+      "points": [
+        "General information about the stages of establishing a business.",
+        "Does not use your business details.",
+        "Does not decide which services apply to you."
+      ]
+    },
+    "pathway": {
+      "name": "Personalized pathway",
+      "points": [
+        "Based on your questionnaire answers.",
+        "Identifies likely services for your business, their order and what each depends on.",
+        "Lets you track your progress step by step."
+      ]
+    }
+  },
+  "next": {
+    "title": "Ready to find out what your business needs?",
+    "text": "Answer a few short questions about your business, and Tammem will help you identify the relevant services and arrange them in a clear pathway.",
+    "cta": "Start Your Business Journey"
+  },
+  "disclaimer": "Tammem is a guidance platform, not a government authority. This information is general and may change; official procedures are completed on the relevant authorities’ platforms, so always check the official source."
+}

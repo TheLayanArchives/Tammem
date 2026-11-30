@@ -1,0 +1,15 @@
+/* Direction helpers for the Questionnaire / Pathway / Step Details pages.
+   They sit on a WRAPPER <span> around an icon, so they never clash with
+   the arrow-direction logic inside Icon.jsx. */
+
+/* chevrons drawn pointing left (RTL "forward") → point right in English */
+html[dir='ltr'] .flip-ltr {
+  display: inline-flex;
+  transform: scaleX(-1);
+}
+
+/* turns the "forward" arrow into a "back" arrow, in both languages */
+.flip-back {
+  display: inline-flex;
+  transform: scaleX(-1);
+}

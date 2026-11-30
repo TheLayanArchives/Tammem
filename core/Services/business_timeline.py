@@ -97,6 +97,7 @@ _METADATA_KEYS = {
 }
 _CHANGEABLE_FIELDS = {
     "license_type", "issuing_authority", "identifier", "issue_date", "expiry_date",
+    "reminder_enabled",
     "category", "title", "license_record_id",
 }
 

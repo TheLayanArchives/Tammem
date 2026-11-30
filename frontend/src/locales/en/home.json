@@ -1,0 +1,49 @@
+{
+  "hero": {
+    "greeting": "Hi there! ",
+    "subtitle": "Every successful journey starts with a step. What would you like to accomplish today?",
+    "journey": {
+      "idea": "Idea",
+      "pathway": "Personalized Pathway",
+      "established": "Established Business"
+    }
+  },
+  "actions": {
+    "sectionTitle": "Where would you like to start?",
+    "sectionSubtitle": "Choose what suits you. You can return to this page anytime from Home.",
+    "start": {
+      "badge": "Start here",
+      "title": "Start a New Business",
+      "description": "Begin your business journey with clear steps tailored to your activity.",
+      "meta": "A short questionnaire creates your personalized pathway",
+      "cta": "Start Now"
+    },
+    "businesses": {
+      "title": "My Businesses",
+      "description": "View your businesses and track each one's progress in one place.",
+      "loading": "Loading…",
+      "empty": "No businesses yet",
+      "count_one": "{{count}} business in your account",
+      "count_other": "{{count}} businesses in your account",
+      "cta": "View My Businesses"
+    },
+    "guide": {
+      "title": "Business Setup Guide",
+      "description": "Explore business establishment steps and related government services.",
+      "meta": "General information and official government links",
+      "cta": "Explore the Guide"
+    },
+    "loadingRecent": "Loading your recent business",
+    "errorRecent": "We couldn't load your recent business. You can access your businesses from My Businesses."
+  },
+  
+"resume": {
+  "title": "Continue Where You Left Off",
+  "viewAll": "View All My Businesses ({{count}})",
+  "crNumber": "Commercial Registration: {{number}}",
+  "questionsProgress": "{{done}} of {{total}} questions answered",
+  "stepsProgress": "{{done}} of {{total}} required steps completed",
+  "continue": "Continue Business"
+}
+
+}

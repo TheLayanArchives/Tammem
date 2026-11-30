@@ -1,11 +1,12 @@
 import tempfile
 from datetime import date
+from pathlib import Path
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
-from django.core.exceptions import PermissionDenied, ValidationError
+from django.core.exceptions import PermissionDenied, SuspiciousFileOperation, ValidationError
 from django.core.files.uploadedfile import SimpleUploadedFile
-from django.test import TestCase, override_settings
+from django.test import RequestFactory, TestCase, override_settings
 
 from core.models import (
     Business,
@@ -24,6 +25,7 @@ from core.Services.document_vault_service import (
     update_document,
     validate_document_upload,
 )
+from core.views import business_document_download
 
 
 class DocumentVaultTests(TestCase):
@@ -66,6 +68,47 @@ class DocumentVaultTests(TestCase):
         upload = self.pdf_upload(content=b"%PDF-1.7 actual pdf")
         _, content_type = validate_document_upload(upload)
         self.assertEqual(content_type, "application/pdf")
+
+    def test_vault_file_is_encrypted_on_disk_and_decrypted_for_owner(self):
+        plaintext = b"%PDF-1.7 sensitive permit contents"
+        document = self.create(upload=self.pdf_upload(content=plaintext))
+        encrypted_bytes = Path(self.storage.path(document.file.name)).read_bytes()
+
+        self.assertTrue(encrypted_bytes.startswith(self.storage.ENCRYPTED_HEADER))
+        self.assertNotIn(b"sensitive permit contents", encrypted_bytes)
+        with self.storage.open(document.file.name, "rb") as stored_file:
+            self.assertEqual(stored_file.read(), plaintext)
+
+    def test_encrypted_vault_file_rejects_ciphertext_tampering(self):
+        document = self.create()
+        file_path = Path(self.storage.path(document.file.name))
+        payload = bytearray(file_path.read_bytes())
+        payload[-1] ^= 1
+        file_path.write_bytes(payload)
+
+        with self.assertRaises(SuspiciousFileOperation):
+            self.storage.open(document.file.name, "rb")
+
+    def test_encrypted_vault_file_cannot_be_moved_to_another_document_key(self):
+        original = self.create(title="Original permit")
+        other = self.create(title="Other permit")
+        original_bytes = Path(self.storage.path(original.file.name)).read_bytes()
+        Path(self.storage.path(other.file.name)).write_bytes(original_bytes)
+
+        with self.assertRaises(SuspiciousFileOperation):
+            self.storage.open(other.file.name, "rb")
+
+    def test_legacy_vault_file_can_be_encrypted_in_place(self):
+        plaintext = b"%PDF-1.7 legacy permit contents"
+        document = self.create(upload=self.pdf_upload(content=plaintext))
+        file_path = Path(self.storage.path(document.file.name))
+        file_path.write_bytes(plaintext)
+
+        self.assertTrue(self.storage.encrypt_legacy_file(document.file.name))
+        self.assertFalse(self.storage.encrypt_legacy_file(document.file.name))
+        self.assertTrue(file_path.read_bytes().startswith(self.storage.ENCRYPTED_HEADER))
+        with self.storage.open(document.file.name, "rb") as stored_file:
+            self.assertEqual(stored_file.read(), plaintext)
 
         with self.assertRaises(ValidationError):
             validate_document_upload(self.pdf_upload(content=b"not a pdf"))
@@ -204,13 +247,17 @@ class DocumentVaultTests(TestCase):
         response = self.client.get(download_url)
         self.assertEqual(response.status_code, 404)
 
-        self.client.force_login(self.owner)
-        response = self.client.get(download_url)
-        self.assertEqual(response.status_code, 200)
-        self.assertIn("attachment", response["Content-Disposition"])
-        self.assertEqual(response["X-Content-Type-Options"], "nosniff")
-        self.assertEqual(response["Cache-Control"], "private, no-store")
-        self.assertNotIn("url", response.headers)
+        request = RequestFactory().get(download_url)
+        request.user = self.owner
+        response = business_document_download(request, document.pk)
+        try:
+            self.assertEqual(response.status_code, 200)
+            self.assertIn("attachment", response["Content-Disposition"])
+            self.assertEqual(response["X-Content-Type-Options"], "nosniff")
+            self.assertEqual(response["Cache-Control"], "private, no-store")
+            self.assertNotIn("url", response.headers)
+        finally:
+            response.file_to_stream.close()
 
     def test_detail_and_mutation_endpoints_hide_other_owners_documents(self):
         document = self.create()

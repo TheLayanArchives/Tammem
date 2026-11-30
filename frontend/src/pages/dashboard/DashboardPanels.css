@@ -1,0 +1,948 @@
+/* Dashboard sections (approved design: Page 08 — revised boards).
+   Phase 2: Next Best Action, Licenses & Renewals, expiry dialog, messages.
+   Sizes follow Batches 1–4: 40px controls on desktop, 44px on phones. */
+
+/* ---------- status message (also read by screen readers) ---------- */
+.dash-live:empty {
+  /* kept in the page so screen readers announce new messages, but takes no space */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.dash-toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  line-height: 1.6;
+  font-weight: 700;
+}
+
+.dash-toast svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+.dash-toast--good {
+  background: #E6F7F5;
+  border: 1px solid #BFE8E2;
+  color: #0B5E57;
+}
+
+.dash-toast--error {
+  background: var(--status-danger-bg);
+  border: 1px solid #F3C9C5;
+  color: var(--status-danger-fg);
+}
+
+/* ---------- Next Best Action ---------- */
+.dash-nba {
+  --nba-accent: #7C5CC4;
+  position: relative;
+  overflow: hidden;
+  scroll-margin-top: var(--space-2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  padding: var(--space-2) 20px;
+  border-radius: 18px;
+  border: 1px solid #DDD3F2;
+  background: linear-gradient(135deg, #F7F3FE 0%, #EFE9FB 100%);
+  box-shadow: 0 14px 32px -28px rgba(43, 27, 92, 0.6);
+}
+
+.dash-nba::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 4px;
+  background: var(--nba-accent);
+}
+
+.dash-nba--danger { --nba-accent: #E5484D; }
+.dash-nba--warning { --nba-accent: #F59E0B; }
+.dash-nba--update { --nba-accent: #7C5CC4; }
+
+.dash-nba--clear {
+  --nba-accent: #14B8A6;
+  border-color: #BFE8E2;
+  background: linear-gradient(135deg, #F1FAF8 0%, #E6F6F3 100%);
+}
+
+.dash-nba__icon {
+  flex: 0 0 auto;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  border: 1px solid #DDD3F2;
+  background: #FFFFFF;
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dash-nba--clear .dash-nba__icon {
+  border-color: #BFE8E2;
+  color: var(--color-accent-text);
+}
+
+.dash-nba__text {
+  flex: 1 1 360px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dash-nba__kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  font-size: var(--fs-small);
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+.dash-nba__kicker:focus {
+  outline: none;
+}
+
+.dash-nba__kicker:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.dash-nba__tag {
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.dash-nba__tag--danger { background: var(--status-danger-bg); color: var(--status-danger-fg); }
+.dash-nba__tag--warning { background: var(--status-warning-bg); color: var(--status-warning-fg); }
+.dash-nba__tag--update { background: var(--color-primary-soft); color: var(--color-primary); }
+
+.dash-nba__title {
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.dash-nba__why {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #3E3852;
+}
+
+.dash-nba__then {
+  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px var(--space-1);
+  font-size: var(--fs-small);
+  color: var(--color-text-3);
+}
+
+.dash-nba__then-label {
+  font-weight: 700;
+}
+
+.dash-nba__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 0 var(--space-1);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--color-primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.dash-nba__chip:hover {
+  background: #FFFFFF;
+}
+
+.dash-nba__chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: #F59E0B;
+}
+
+.dash-nba__chip--danger .dash-nba__chip-dot { background: #E5484D; }
+.dash-nba__chip--update .dash-nba__chip-dot { background: #7C5CC4; }
+
+.dash-nba__ctas {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  max-width: 280px;
+}
+
+/* two classes: components.css (.btn) is loaded after page styles */
+.dash-nba .dash-nba__cta,
+.dash-nba .dash-renew--primary {
+  height: var(--btn-h);
+  padding: 0 18px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.dash-nba__secondary {
+  min-height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-primary);
+  font-family: inherit;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dash-nba__secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.dash-nba__secondary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* ---------- Renew button ---------- */
+.dash-renew-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.btn.dash-renew {
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.btn.dash-renew--row {
+  height: var(--btn-h-sm);
+  padding: 0 12px;
+  font-size: 13.5px;
+}
+
+/* no verified service link yet: visible, focusable, clearly unavailable */
+.btn.dash-renew.is-unavailable,
+.btn.dash-renew.is-unavailable:hover {
+  background: #ECEAF2;
+  color: #6E6880;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.dash-renew-reason {
+  max-width: 260px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-text-3);
+  text-align: center;
+}
+
+/* ---------- small outlined buttons (reminder, update date, close) ---------- */
+.dash-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: var(--btn-h-sm);
+  min-width: var(--btn-h-sm);
+  padding: 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid #D9D3EA;
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.dash-icon-btn.has-label {
+  padding: 0 10px;
+}
+
+.dash-icon-btn:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  background: #F6F3FB;
+}
+
+.dash-icon-btn.is-on {
+  border-color: #CFC4EA;
+  background: var(--color-primary-soft);
+}
+
+.dash-icon-btn.is-on svg {
+  fill: currentColor;
+}
+
+.dash-icon-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* ---------- panels ---------- */
+.dash-panel {
+  container-type: inline-size; /* rows adapt to the panel's own width */
+  scroll-margin-top: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  border: 1px solid #D9ECE8;
+  background: var(--color-surface);
+  box-shadow: 0 12px 30px -28px rgba(43, 27, 92, 0.45);
+  overflow: hidden;
+}
+
+.dash-panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-2);
+  padding: 14px 20px;
+  background: linear-gradient(90deg, #EDF8F6 0%, #F5FBFA 100%);
+  border-bottom: 1px solid #D3EDE8;
+}
+
+.dash-panel__heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dash-panel__icon {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  border: 1px solid #D3EDE8;
+  background: #FFFFFF;
+  color: var(--color-accent-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dash-panel__title {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.dash-panel__sub {
+  font-size: 12.5px;
+  color: var(--color-text-3);
+}
+
+/* "Add license" — visibly unavailable until designed (D6) */
+.dash-soon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--btn-h-sm);
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed #CFC8DD;
+  background: #FFFFFF;
+  color: #6E6880;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: not-allowed;
+}
+
+.dash-soon-btn__tag {
+  padding: 0 7px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 11px;
+}
+
+.dash-panel__note {
+  margin-top: auto;
+  padding: 10px 20px;
+  border-top: 1px solid #EEECF4;
+  background: #FAF9FD;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--color-text-3);
+}
+
+.dash-panel__empty {
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  text-align: center;
+}
+
+.dash-panel__empty-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #EDF8F6;
+  color: var(--color-accent-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dash-panel__empty h3 {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.dash-panel__empty p {
+  max-width: 420px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--color-text-2);
+}
+
+.dash-panel__empty .dash-panel__empty-note {
+  font-size: 12.5px;
+  color: #6E6880;
+}
+
+/* ---------- license groups ---------- */
+.dash-group__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) 20px;
+  border-top: 1px solid #EEECF4;
+  --group-fg: var(--color-accent-text);
+  --group-dot: #14B8A6;
+  background: #F6FCFB;
+  color: var(--group-fg);
+}
+
+.dash-panel__head + .dash-group .dash-group__head {
+  border-top: 0;
+}
+
+.dash-group--expired .dash-group__head { --group-fg: var(--status-danger-fg); --group-dot: #E5484D; background: #FFF7F6; }
+.dash-group--soon .dash-group__head { --group-fg: var(--status-warning-fg); --group-dot: #F59E0B; background: #FFFBF4; }
+
+.dash-group__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--group-dot);
+}
+
+.dash-group__title {
+  font-size: 13.5px;
+  font-weight: 800;
+}
+
+.dash-group__count {
+  padding: 0 7px;
+  border-radius: var(--radius-pill);
+  background: #FFFFFF;
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.dash-group__hint {
+  margin-inline-start: auto;
+  font-size: 12px;
+  color: var(--color-text-3);
+}
+
+.dash-group__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- license row ---------- */
+.dash-license {
+  scroll-margin-top: var(--space-3);
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  grid-template-areas:
+    'badge title actions'
+    'badge date  actions';
+  align-items: center;
+  gap: 2px 14px;
+  padding: 12px 20px;
+  border-top: 1px solid #F1EFF6;
+}
+
+.dash-license > .authority-badge,
+.dash-license__icon {
+  grid-area: badge;
+  align-self: start;
+}
+
+.dash-license__title { grid-area: title; }
+.dash-license__date { grid-area: date; }
+.dash-license__actions { grid-area: actions; }
+
+.dash-license:target {
+  background: #FBFAFE;
+}
+
+/* the shared authority badge, sized for a row */
+.dash-license .authority-badge {
+  width: 40px;
+  height: 40px;
+  padding: 4px;
+  border-radius: 11px;
+}
+
+.dash-license .authority-badge svg {
+  width: 16px;
+  height: 16px;
+}
+
+.dash-license .authority-badge__short {
+  font-size: 8.5px;
+}
+
+.dash-license__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: #F4F0FC;
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dash-license__title {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.dash-license__name-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px var(--space-1);
+}
+
+.dash-license__name {
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  font-weight: 800;
+}
+
+.dash-license__badge {
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.dash-license__badge--expired { background: var(--status-danger-bg); color: var(--status-danger-fg); }
+.dash-license__badge--soon { background: var(--status-warning-bg); color: var(--status-warning-fg); }
+.dash-license__badge--active { background: var(--status-done-bg); color: var(--status-done-fg); }
+
+.dash-license__authority {
+  font-size: 12.5px;
+  color: var(--color-text-3);
+}
+
+.dash-license__date {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+}
+
+.dash-license__expires {
+  font-size: 12.5px;
+  color: var(--color-text-2);
+}
+
+.dash-license__num {
+  font-family: var(--font-en);
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.dash-license__days {
+  font-size: 13.5px;
+  font-weight: 800;
+}
+
+.dash-license__days--danger { color: var(--status-danger-fg); }
+.dash-license__days--warning { color: var(--status-warning-fg); }
+.dash-license__days--muted { color: var(--color-text-2); }
+
+.dash-license__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.dash-license__opened {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: var(--space-1) 12px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed #CFC4EA;
+  background: #F6F3FB;
+  font-size: var(--fs-small);
+  color: #3E3852;
+}
+
+.dash-license__opened > span {
+  flex: 1 1 200px;
+}
+
+.dash-license .dash-license__confirm {
+  height: var(--btn-h-sm);
+  font-size: var(--fs-small);
+}
+
+/* When the panel itself is narrow (desktop side-by-side, English labels),
+   the bell and pencil become icon-only so the license name keeps its room.
+   Their state and purpose stay in aria-pressed, aria-label and the tooltip. */
+@container (max-width: 760px) {
+  .dash-license .dash-icon-btn.has-label {
+    padding: 0;
+  }
+
+  .dash-license .dash-icon-btn__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+/* A narrow panel: the buttons move under the date.
+   English platform labels ("Renew on Chambers platform") are longer,
+   so English switches earlier (700px) than Arabic (600px). */
+@container (max-width: 700px) {
+  :lang(en) .dash-license {
+    grid-template-areas:
+      'badge title'
+      'badge date'
+      '.     actions';
+    grid-template-columns: 40px minmax(0, 1fr);
+    row-gap: 4px;
+  }
+
+  :lang(en) .dash-license__actions {
+    justify-content: flex-start;
+    margin-top: 4px;
+  }
+}
+
+@container (max-width: 600px) {
+  .dash-license {
+    grid-template-areas:
+      'badge title'
+      'badge date'
+      '.     actions';
+    grid-template-columns: 40px minmax(0, 1fr);
+    row-gap: 4px;
+  }
+
+  .dash-license__actions {
+    justify-content: flex-start;
+    margin-top: 4px;
+  }
+}
+
+/* ---------- expiry dialog ---------- */
+.dash-dialog__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  padding: var(--space-2);
+  background: rgba(27, 21, 48, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dash-dialog {
+  width: min(440px, 100%);
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  border-radius: 18px;
+  background: var(--color-surface);
+  box-shadow: 0 28px 60px -24px rgba(16, 8, 40, 0.55);
+}
+
+.dash-dialog__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 12px 12px 18px;
+  padding-inline: 18px 12px;
+  background: linear-gradient(90deg, #F4F0FC 0%, #F9F7FE 100%);
+  border-bottom: 1px solid #E2D9F3;
+}
+
+.dash-dialog__head h2 {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.dash-dialog__close {
+  border-color: transparent;
+  background: transparent;
+  color: var(--color-text-2);
+}
+
+.dash-dialog__body {
+  padding: var(--space-2) 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dash-dialog__license {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: #F6F4FB;
+  font-size: 14px;
+  color: var(--color-text-2);
+}
+
+.dash-dialog__license strong {
+  color: var(--color-ink);
+}
+
+.dash-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dash-field label {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.dash-field input {
+  height: var(--control-h);
+  padding: 0 14px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid #D9D3EA;
+  background: #FFFFFF;
+  color: var(--color-ink);
+  font-family: var(--font-en);
+  font-size: 15px;
+}
+
+html[dir='rtl'] .dash-field input {
+  text-align: right;
+}
+
+.dash-field input:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 1px;
+}
+
+.dash-field input[aria-invalid='true'] {
+  border-color: var(--status-danger-fg);
+}
+
+.dash-field__hint {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--color-text-3);
+}
+
+.dash-field__error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--status-danger-fg);
+}
+
+.dash-dialog__note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  padding: var(--space-1) 12px;
+  border-radius: var(--radius-sm);
+  background: #FFF8EE;
+  color: #7A3E06;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.dash-dialog__note svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+.dash-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+/* focus rings for the new controls */
+.dash-nba__chip:focus-visible,
+.dash-nba__secondary:focus-visible,
+.dash-renew:focus-visible,
+.dash-icon-btn:focus-visible,
+.dash-soon-btn:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 680px) {
+  .dash-nba {
+    padding: var(--space-2);
+  }
+
+  .dash-nba > .authority-badge,
+  .dash-nba__icon {
+    display: none;
+  }
+
+  .dash-nba__ctas {
+    width: 100%;
+    max-width: none;
+  }
+
+  .dash-nba .dash-nba__cta,
+  .dash-nba .dash-renew--primary {
+    width: 100%;
+  }
+
+  .dash-renew-wrap--primary {
+    width: 100%;
+  }
+
+  .dash-renew-reason {
+    max-width: none;
+  }
+
+  .dash-panel__head {
+    padding: 12px var(--space-2);
+  }
+
+  .dash-group__head {
+    padding-inline: var(--space-2);
+  }
+
+  .dash-group__hint {
+    display: none;
+  }
+
+  /* row: badge + title, then date, then Renew (natural width) + icon buttons */
+  .dash-license {
+    grid-template-columns: 36px minmax(0, 1fr);
+    grid-template-areas:
+      'badge title'
+      'badge date'
+      '.     actions';
+    padding: 12px var(--space-2);
+    row-gap: 6px;
+  }
+
+  .dash-license .authority-badge {
+    width: 36px;
+    height: 36px;
+  }
+
+  .dash-license__actions {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    margin-top: 2px;
+  }
+
+  .btn.dash-renew--row,
+  .dash-icon-btn,
+  .dash-soon-btn {
+    height: var(--tap-min);
+    min-width: var(--tap-min);
+  }
+
+  /* long platform names may wrap instead of pushing the page sideways */
+  .btn.dash-renew {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .dash-nba__secondary {
+    min-height: var(--tap-min);
+  }
+
+  .dash-icon-btn.has-label {
+    padding: 0;
+  }
+
+  .dash-icon-btn__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .dash-panel__note {
+    padding-inline: var(--space-2);
+  }
+
+  .dash-dialog__backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .dash-dialog {
+    width: 100%;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .dash-dialog__actions > * {
+    flex: 1 1 0;
+  }
+}

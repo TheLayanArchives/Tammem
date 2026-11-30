@@ -1,0 +1,39 @@
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.progress__top {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-1);
+  font-size: 14px;
+}
+
+.progress__label {
+  color: var(--color-text-2);
+}
+
+.progress__pct {
+  font-family: var(--font-en);
+  font-weight: 700;
+}
+
+.progress__track {
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-border);
+  overflow: hidden;
+}
+
+.progress__fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+}
+
+/* colour variants */
+.progress--teal .progress__fill   { background: var(--color-accent); }
+.progress--teal .progress__pct    { color: var(--color-accent-text); }
+.progress--purple .progress__fill { background: var(--color-primary); }
+.progress--purple .progress__pct  { color: var(--color-primary); }

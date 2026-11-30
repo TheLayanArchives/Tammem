@@ -1,0 +1,48 @@
+{
+  "app": {
+    "logoAlt": "تمّم Tammem",
+    "homeAria": "تمّم — الرئيسية"
+  },
+  "language": {
+    "switchLabel": "EN",
+    "switchAria": "Switch to English"
+  },
+  "nav": {
+    "ariaLabel": "القائمة الرئيسية",
+    "home": "الرئيسية",
+    "businesses": "أعمالي",
+    "guide": "دليل التأسيس",
+    "help": "المساعدة"
+  },
+  "header": {
+    "notifications": "الإشعارات",
+    "account": "الحساب: {{name}}"
+  },
+  "footer": {
+    "disclaimer": "© {{year}} تمّم. المعلومات إرشادية، والإجراءات الرسمية تتم عبر منصات الجهات الحكومية.",
+    "ariaLabel": "روابط التذييل",
+    "privacy": "الخصوصية",
+    "terms": "الشروط",
+    "contact": "تواصل معنا"
+  },
+  "status": {
+    "draft": "مسودة",
+    "in_progress": "قيد التأسيس",
+    "established": "نشاط قائم"
+  },
+  "actions": {
+    "backHome": "العودة إلى الرئيسية",
+    "continueBusiness": "متابعة النشاط"
+  },
+  "pages": {
+    "comingSoon": "هذه الصفحة سيتم بناؤها في خطوة قادمة.",
+    "questionnaire": "الاستبيان",
+    "businesses": "أعمالي",
+    "setupDashboard": "لوحة النشاط · قيد التأسيس",
+    "dashboard": "لوحة النشاط",
+    "businessProfile": "الملف التعريفي للنشاط",
+    "guide": "دليل التأسيس",
+    "help": "المساعدة",
+    "notFound": "الصفحة غير موجودة"
+  }
+}

@@ -133,9 +133,23 @@ def _sync_event_reminders(event):
 
     today = timezone.localdate()
     scheduled_leads = set()
-    channels = [Reminder.Channel.IN_APP]
+    channels = []
+    if event.license_record is None or event.license_record.reminder_enabled:
+        channels.append(Reminder.Channel.IN_APP)
     if event.business.email_reminders_enabled:
         channels.append(Reminder.Channel.EMAIL)
+
+    if not channels:
+        reminders.filter(
+            delivery_status__in=[
+                Reminder.DeliveryStatus.PENDING,
+                Reminder.DeliveryStatus.AVAILABLE,
+            ],
+        ).update(
+            delivery_status=Reminder.DeliveryStatus.CANCELLED,
+            updated_at=now,
+        )
+        return
 
     for days in lead_days:
         scheduled_for = event.due_date - timedelta(days=days)
